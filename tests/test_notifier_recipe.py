@@ -132,6 +132,11 @@ class DebouncedAlarm(unittest.TestCase):
         for phase in (0, 1.7, 4.9):
             self.assertEqual(self.ring_times([(100, "pause"), (100 + self.wait - 6, "resume")], 600, phase), [])
 
+    def test_refill_measured_on_a_u1_stays_silent(self):
+        # forum 44319/12: worst case measured by CrazyIvan, 1 min 53 s from pause to printing again
+        for phase in range(5):
+            self.assertEqual(self.ring_times([(100, "pause"), (213, "resume")], 600, phase), [])
+
     def test_pause_that_stays_rings_once_after_the_wait(self):
         for phase in (0, 1.7, 4.9):
             rings = self.ring_times([(100, "pause")], 1000, phase)

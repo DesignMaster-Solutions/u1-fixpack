@@ -60,8 +60,8 @@ body: U1 {event_name} {event_message}{event_args[1].filename if event_args else 
 ```ini
 # Klipper config
 [gcode_macro NIGHT_ALARM]
-# seconds one pause must last before the phone rings (longer than a refill on your machine)
-variable_wait: 120
+# seconds one pause must last before the phone rings; the worst refill measured on a U1 was 113 s
+variable_wait: 150
 # print_duration of the pause being watched (-1 = none), when it was first seen, and if it rang
 variable_pause_id: -1.0
 variable_since: 0.0
@@ -115,8 +115,11 @@ template delimiters, against a model of `print_stats` built from the 2.1.0 `get_
 timer phases: a pause that resumes before `wait` does not call `notify`; one that stays calls it once,
 between `wait` and `wait` + 10 s; a print that resumes and pauses again between two looks restarts the
 wait; a pause after an alarm rings again; and the body renders for both a job event and the remote
-call. How long the U1 stays in `paused` during a real refill was not measured (no printer here), so
-`wait: 120` is a guess with room; set it above what your machine takes.
+call. The length of a real refill was measured on a U1 by CrazyIvan
+([topic 44319, post 12](https://forum.snapmaker.com/t/44319/12)): 1 min 53 s from the print breaking off
+to printing again, in the worst case (the new head primed through the feeder but not loaded). `wait: 150`
+leaves 37 s above that, so the alarm comes between 150 and 160 s after a pause nobody recovers from; a
+test holds the measured 113 s refill silent. One machine, one measurement: raise it if yours is slower.
 
 Not tested: I do not own a U1, so this did not run on a printer. Two things to confirm on the machine:
 that you can edit `moonraker.conf` on your firmware (stock may need root access or the extended
