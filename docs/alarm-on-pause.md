@@ -133,6 +133,10 @@ render, the events match. **With nothing subscribed, the same run sent nothing a
 `Job state initialized: standby` and never saw the job change. The twin README traces this to the pinned
 Moonraker sharing its first `print_stats` snapshot with the status cache
 ([job_state.py#L43-L85](https://github.com/Snapmaker/u1-moonraker/blob/ed7b375/moonraker/components/job_state.py#L43-L85)).
+The cause is one line: job_state keeps the very dict the subscription cache updates in place, so it never
+sees the old state. Copying it ([u1-moonraker PR #14](https://github.com/Snapmaker/u1-moonraker/pull/14))
+made the same no-subscriber run send `U1 paused` and both `cancelled` messages (2026-12-01, FAIL on
+ed7b375, PASS on 9795fa4).
 Whether a U1 with no app or browser open behaves the same is not known (the twin simulates Klippy, and
 the screen may keep its own subscription), so test the alarm once with every app closed. The
 `NIGHT_ALARM` macro half runs in Klipper and was not exercised by the twin.

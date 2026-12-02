@@ -1,0 +1,3 @@
+notifiers: ['night_alarm', 'night_alarm_refill_safe']
+print_stats states: ['printing', 'paused']
+FAIL (twin log: /var/folders/rf/4vvk0y0s3vv315l_6ns0gx6r0000gn/T/twin-notifier-cnxhb1ea/twin.log)

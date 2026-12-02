@@ -1,0 +1,6 @@
+notifiers: ['night_alarm', 'night_alarm_refill_safe']
+print_stats states: ['printing', 'paused']
+23:05:04 /recipe1 title='Snapmaker U1' body='U1 paused: twin_4color_cube.gcode'
+23:05:08 /recipe1 title='Snapmaker U1' body='U1 cancelled: twin_4color_cube.gcode'
+23:05:08 /recipe2 title='Snapmaker U1' body='U1 cancelled twin_4color_cube.gcode'
+PASS
