@@ -1,0 +1,20 @@
+Installed 13 packages in 20ms
+test_body_renders_for_job_event_and_remote_call (tests.test_notifier_recipe.DebouncedAlarm.test_body_renders_for_job_event_and_remote_call) ... ok
+test_pause_that_stays_rings_once_after_the_wait (tests.test_notifier_recipe.DebouncedAlarm.test_pause_that_stays_rings_once_after_the_wait) ... ok
+test_refill_measured_on_a_u1_stays_silent (tests.test_notifier_recipe.DebouncedAlarm.test_refill_measured_on_a_u1_stays_silent) ... ok
+test_refill_that_resumes_does_not_ring (tests.test_notifier_recipe.DebouncedAlarm.test_refill_that_resumes_does_not_ring) ... ok
+test_resume_and_new_pause_between_two_looks_restarts_the_wait (tests.test_notifier_recipe.DebouncedAlarm.test_resume_and_new_pause_between_two_looks_restarts_the_wait) ... ok
+test_second_pause_after_an_alarm_rings_again (tests.test_notifier_recipe.DebouncedAlarm.test_second_pause_after_an_alarm_rings_again) ... ok
+test_paused_job_reaches_the_phone_topic (tests.test_notifier_recipe.NotifierRecipe.test_paused_job_reaches_the_phone_topic) ... ok
+/Users/alandebortolo/.local/share/uv/python/cpython-3.13.12-macos-aarch64-none/lib/python3.13/unittest/suite.py:107: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 55239)>
+  for index, test in enumerate(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_recipe_is_in_the_doc (tests.test_notifier_recipe.NotifierRecipe.test_recipe_is_in_the_doc) ... ok
+/Users/alandebortolo/.local/share/uv/python/cpython-3.13.12-macos-aarch64-none/lib/python3.13/unittest/suite.py:84: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 55271)>
+  return self.run(*args, **kwds)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.576s
+
+OK

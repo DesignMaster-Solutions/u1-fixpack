@@ -1,5 +1,6 @@
 Good catch on both, thanks. I fixed the logic instead of tuning the numbers: the watch now tells one pause from the next by `print_stats.print_duration`. In the 2.1.0 `print_stats.py` it freezes while the job is paused and moves again as soon as it prints, while `total_duration` keeps running. So the frozen value names the pause and `total_duration` measures it. A resume and a new pause between two looks comes back with a different `print_duration`, so the wait starts over, and a pause after an earlier alarm rings again.
 
+{% raw %}
 ```ini
 [gcode_macro NIGHT_ALARM]
 # seconds one pause must last before the phone rings (longer than a refill on your machine)
@@ -28,6 +29,7 @@ gcode:
   {% endif %}
   UPDATE_DELAYED_GCODE ID=night_alarm_watch DURATION=5
 ```
+{% endraw %}
 
 It looks every 5 s and rings once, between `wait` and `wait` + 10 s after the pause began, so the 45 s case no longer depends on the phase. `wait: 120` is a guess with room until someone times a real refill (CrazyIvan, your next video would settle it). The moonraker.conf part is the same as before. One edge left: before the first extrusion `print_duration` does not move, so two pauses there would read as one.
 

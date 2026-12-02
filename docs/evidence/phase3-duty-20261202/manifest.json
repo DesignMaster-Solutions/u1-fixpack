@@ -1,0 +1,14 @@
+{
+  "stock": {
+    "ref": "7ac453b50fe6779b2ec0b759038a17da5e6d671d",
+    "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/u1-klipper/7ac453b50fe6779b2ec0b759038a17da5e6d671d/klippy/extras/filament_feed.py",
+    "sha256": "93a67770baf32ecef776903d664cd9b98072714dbe1520cf9b4e87b9d32a74bd",
+    "returncode": 1
+  },
+  "fixed": {
+    "ref": "04ff73b5698b30372b5e5e1c1cc50f3f99ea13df",
+    "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/u1-klipper/04ff73b5698b30372b5e5e1c1cc50f3f99ea13df/klippy/extras/filament_feed.py",
+    "sha256": "eb1edfd78bee38762fef823a2ac4eaceb849e544ee8a24cf467b64bb3cdc4a6f",
+    "returncode": 0
+  }
+}

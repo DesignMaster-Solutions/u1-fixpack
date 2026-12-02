@@ -1,6 +1,12 @@
 name: test
 on: [push, pull_request]
 jobs:
+  phase3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Phase3 motor ramp on pinned stock and PR firmware
+        run: python3 tests/prove_phase3.py "$RUNNER_TEMP/phase3-proof"
   firmware:
     runs-on: ubuntu-latest
     strategy:

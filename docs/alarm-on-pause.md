@@ -57,6 +57,7 @@ title: Snapmaker U1
 body: U1 {event_name} {event_message}{event_args[1].filename if event_args else ""}
 ```
 
+{% raw %}
 ```ini
 # Klipper config
 [gcode_macro NIGHT_ALARM]
@@ -87,6 +88,7 @@ gcode:
   {% endif %}
   UPDATE_DELAYED_GCODE ID=night_alarm_watch DURATION=5
 ```
+{% endraw %}
 
 How it tells one pause from the next: in `klippy/extras/print_stats.py` (2.1.0) `print_duration` stops
 while the job is paused and moves again as soon as it prints, while `total_duration` keeps running. So

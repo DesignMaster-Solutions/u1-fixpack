@@ -138,6 +138,15 @@ second project from the issue: 316 keys out. A key the project does not carry ta
 default on import. A preset whose parent is a system preset needs none of this: that parent ships
 with the slicer.
 
+## Phase3 feeder ramp regression (PR #39)
+
+The phase3 retry motor ramp now has an executable regression on the actual firmware block:
+six tests pass on [PR #39](https://github.com/Snapmaker/u1-klipper/pull/39), and the stock revision
+fails with duty 1.0 where the first retry should request 0.85. Both encoder channels, soft/hard
+filament, exhaustion and motor-error cleanup are covered. All 18 mutants in the scoped ramp
+campaign are detected. [Reproduction, source hashes and limits](docs/evidence/phase3-duty-20261202/README.md).
+This is an isolated software test with simulated peripherals, not physical U1 validation.
+
 ## Fixes offered in u1-moonraker
 
 The U1 also ships Snapmaker's fork of Moonraker. Three defects there are offered as pull requests

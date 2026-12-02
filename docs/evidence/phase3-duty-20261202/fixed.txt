@@ -1,0 +1,12 @@
+test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) ... ok
+test_encoder_one_count_waits_until_second_extrusion (test_phase3_duty.Phase3Duty.test_encoder_one_count_waits_until_second_extrusion) ... ok
+test_first_attempt_success_never_pulses_motor (test_phase3_duty.Phase3Duty.test_first_attempt_success_never_pulses_motor) ... ok
+test_hard_filament_ramps_then_holds_and_reports_exhaustion (test_phase3_duty.Phase3Duty.test_hard_filament_ramps_then_holds_and_reports_exhaustion) ... ok
+test_motor_failure_reports_error_and_returns_to_neutral (test_phase3_duty.Phase3Duty.test_motor_failure_reports_error_and_returns_to_neutral) ... ERROR:root:[feed_loading] phase3: except rawinfo: simulated motor failure
+ok
+test_soft_filament_ramps_then_holds_and_reports_exhaustion (test_phase3_duty.Phase3Duty.test_soft_filament_ramps_then_holds_and_reports_exhaustion) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

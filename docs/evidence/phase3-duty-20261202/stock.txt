@@ -1,0 +1,118 @@
+test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) ...
+  test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) (wheel=0, soft=False) ... FAIL
+  test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) (wheel=0, soft=True) ... FAIL
+  test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) (wheel=1, soft=False) ... FAIL
+  test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) (wheel=1, soft=True) ... FAIL
+test_encoder_one_count_waits_until_second_extrusion (test_phase3_duty.Phase3Duty.test_encoder_one_count_waits_until_second_extrusion) ... FAIL
+test_first_attempt_success_never_pulses_motor (test_phase3_duty.Phase3Duty.test_first_attempt_success_never_pulses_motor) ... ok
+test_hard_filament_ramps_then_holds_and_reports_exhaustion (test_phase3_duty.Phase3Duty.test_hard_filament_ramps_then_holds_and_reports_exhaustion) ... FAIL
+test_motor_failure_reports_error_and_returns_to_neutral (test_phase3_duty.Phase3Duty.test_motor_failure_reports_error_and_returns_to_neutral) ... ERROR:root:[feed_loading] phase3: except rawinfo: simulated motor failure
+FAIL
+test_soft_filament_ramps_then_holds_and_reports_exhaustion (test_phase3_duty.Phase3Duty.test_soft_filament_ramps_then_holds_and_reports_exhaustion) ... FAIL
+
+======================================================================
+FAIL: test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) (wheel=0, soft=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 89, in test_either_encoder_stops_without_another_motor_pulse
+    self.assert_calls(rig, [.85, .90, .95], [.1, .1, .1])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 62, in assert_calls
+    self.assertAlmostEqual(duty, expected_duty)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 0.85 within 7 places (0.15000000000000002 difference)
+
+======================================================================
+FAIL: test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) (wheel=0, soft=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 89, in test_either_encoder_stops_without_another_motor_pulse
+    self.assert_calls(rig, [.85, .90, .95], [.1, .1, .1])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 62, in assert_calls
+    self.assertAlmostEqual(duty, expected_duty)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 0.85 within 7 places (0.15000000000000002 difference)
+
+======================================================================
+FAIL: test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) (wheel=1, soft=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 89, in test_either_encoder_stops_without_another_motor_pulse
+    self.assert_calls(rig, [.85, .90, .95], [.1, .1, .1])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 62, in assert_calls
+    self.assertAlmostEqual(duty, expected_duty)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 0.85 within 7 places (0.15000000000000002 difference)
+
+======================================================================
+FAIL: test_either_encoder_stops_without_another_motor_pulse (test_phase3_duty.Phase3Duty.test_either_encoder_stops_without_another_motor_pulse) (wheel=1, soft=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 89, in test_either_encoder_stops_without_another_motor_pulse
+    self.assert_calls(rig, [.85, .90, .95], [.1, .1, .1])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 62, in assert_calls
+    self.assertAlmostEqual(duty, expected_duty)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 0.85 within 7 places (0.15000000000000002 difference)
+
+======================================================================
+FAIL: test_encoder_one_count_waits_until_second_extrusion (test_phase3_duty.Phase3Duty.test_encoder_one_count_waits_until_second_extrusion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 106, in test_encoder_one_count_waits_until_second_extrusion
+    self.assert_calls(rig, [.85, .90, .95], [.1, .1, .1])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 62, in assert_calls
+    self.assertAlmostEqual(duty, expected_duty)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 0.85 within 7 places (0.15000000000000002 difference)
+
+======================================================================
+FAIL: test_hard_filament_ramps_then_holds_and_reports_exhaustion (test_phase3_duty.Phase3Duty.test_hard_filament_ramps_then_holds_and_reports_exhaustion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 66, in test_hard_filament_ramps_then_holds_and_reports_exhaustion
+    self.check_exhaustion(False)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 75, in check_exhaustion
+    self.assert_calls(rig, [.85, .90, .95, 1, 1, 1, 1], [.1, .1, .1, .1, .1, .12, .13])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 62, in assert_calls
+    self.assertAlmostEqual(duty, expected_duty)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 0.85 within 7 places (0.15000000000000002 difference)
+
+======================================================================
+FAIL: test_motor_failure_reports_error_and_returns_to_neutral (test_phase3_duty.Phase3Duty.test_motor_failure_reports_error_and_returns_to_neutral)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 112, in test_motor_failure_reports_error_and_returns_to_neutral
+    self.assert_calls(rig, [.85], [.1])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 62, in assert_calls
+    self.assertAlmostEqual(duty, expected_duty)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 0.85 within 7 places (0.15000000000000002 difference)
+
+======================================================================
+FAIL: test_soft_filament_ramps_then_holds_and_reports_exhaustion (test_phase3_duty.Phase3Duty.test_soft_filament_ramps_then_holds_and_reports_exhaustion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 69, in test_soft_filament_ramps_then_holds_and_reports_exhaustion
+    self.check_exhaustion(True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 75, in check_exhaustion
+    self.assert_calls(rig, [.85, .90, .95, 1, 1, 1, 1], [.1, .1, .1, .1, .1, .12, .13])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/alandebortolo/Dev/.backups/impressora/u1-fixpack/tests/test_phase3_duty.py", line 62, in assert_calls
+    self.assertAlmostEqual(duty, expected_duty)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 0.85 within 7 places (0.15000000000000002 difference)
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+FAILED (failures=8)
