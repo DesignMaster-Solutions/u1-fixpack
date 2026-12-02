@@ -144,7 +144,8 @@ the screen may keep its own subscription), so test the alarm once with every app
 `NIGHT_ALARM` macro half runs in Klipper and was not exercised by the twin.
 
 Editing `moonraker.conf` on a U1 needs only Advanced Mode (*Settings > Maintenance > Advanced Mode*),
-not root access nor the extended firmware (confirmed on a U1 by CrazyIvan, forum 44319/22).
+not root access nor the extended firmware (CrazyIvan, forum 44319/22; his own U1 runs the paxx12
+extended build `2.1.0-paxx12-pr881`, 44319/28).
 
 **Which file, and what survives.** In Fluidd's *Configuration* tab, create a new file `night_alarm.cfg`
 with the two Klipper blocks, and add one line, `[include night_alarm.cfg]`, to the config Klipper
@@ -161,7 +162,17 @@ Why a file of its own, from `/etc/init.d/S48setup-lava-env` and `/home/lava/bin/
   again, Advanced Mode or not. Edits inside `printer.cfg`/`moonraker.conf` are lost; files that are not
   stock (`night_alarm.cfg`) and the Advanced Mode flag stay. After an upgrade, re-add the include line(s).
 
+**On paxx12 extended firmware** (`software_version` in `/printer/info` ends in `-paxx12-...`) skip the
+include lines: its stock `printer.cfg` already ends with `[include extended/klipper/*.cfg]` and its
+`moonraker.conf` with `[include extended/moonraker/*.cfg]` (overlay `02-firmware-config`, patches
+`01-add-klipper-includes` and `01-add-moonraker-includes`). Put the two Klipper blocks in
+`extended/klipper/night_alarm.cfg` and move (not copy, one section per name) the notifier block to
+`extended/moonraker/night_alarm.cfg`; both live under `printer_data`, which every upgrade keeps, and the
+include comes back with the restored stock file, so an upgrade costs nothing
+([klipper_includes.md](https://github.com/paxx12/SnapmakerU1-Extended-Firmware/blob/main/docs/klipper_includes.md)).
+
 `tests/test_config_persistence.py` runs that boot function from the 2.1.0 rootfs through the three cases.
 
 Not tested: I do not own a U1, so the alarm itself did not run on a printer. Still to confirm on the
-machine: that `/server/notifiers/list` shows the notifier after the restart.
+machine: the `NIGHT_ALARM` macro and the pause event. Confirmed on a U1 (CrazyIvan, 44319/24):
+`/server/notifiers/list` shows `night_alarm` after the restart.
