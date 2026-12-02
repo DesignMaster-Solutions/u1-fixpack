@@ -121,6 +121,22 @@ to printing again, in the worst case (the new head primed through the feeder but
 leaves 37 s above that, so the alarm comes between 150 and 160 s after a pause nobody recovers from; a
 test holds the measured 113 s refill silent. One machine, one measurement: raise it if yours is slower.
 
+Run end to end on Snapmaker's own Moonraker, with a simulated runout (2026-12-01): `tests/twin_notifier.py`
+starts [U1 Twin](https://github.com/coo001/u1-twin) (45d7c90, [topic 44609](https://forum.snapmaker.com/t/44609))
+with the pinned [u1-moonraker ed7b375](https://github.com/Snapmaker/u1-moonraker/tree/ed7b375) and its
+apprise 1.8.0, loads both `[notifier]` blocks of this page pointed at a local `json://` listener, starts a
+job, lets the twin trip the e2 runout sensor (print_stats goes printing -> paused) and cancels it. With a
+dashboard connected (a websocket `printer.objects.subscribe` open, as Fluidd or a phone app keeps), the
+first recipe got `U1 paused: twin_4color_cube.gcode` then `U1 cancelled: twin_4color_cube.gcode`, and the
+refill-safe one stayed quiet on the pause and got only `U1 cancelled twin_4color_cube.gcode`: both bodies
+render, the events match. **With nothing subscribed, the same run sent nothing at all**: Moonraker logged
+`Job state initialized: standby` and never saw the job change. The twin README traces this to the pinned
+Moonraker sharing its first `print_stats` snapshot with the status cache
+([job_state.py#L43-L85](https://github.com/Snapmaker/u1-moonraker/blob/ed7b375/moonraker/components/job_state.py#L43-L85)).
+Whether a U1 with no app or browser open behaves the same is not known (the twin simulates Klippy, and
+the screen may keep its own subscription), so test the alarm once with every app closed. The
+`NIGHT_ALARM` macro half runs in Klipper and was not exercised by the twin.
+
 Not tested: I do not own a U1, so this did not run on a printer. Two things to confirm on the machine:
 that you can edit `moonraker.conf` on your firmware (stock may need root access or the extended
 firmware), and that `/server/notifiers/list` shows the notifier after the restart.
