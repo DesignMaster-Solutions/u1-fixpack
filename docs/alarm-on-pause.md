@@ -75,7 +75,7 @@ gcode:
   {% set v = printer["gcode_macro NIGHT_ALARM"] %}
   {% set ps = printer.print_stats %}
   {% if ps.state == "paused" %}
-    {% if ps.print_duration != v.pause_id %}
+    {% if (ps.print_duration - v.pause_id)|abs > 1 %}
       SET_GCODE_VARIABLE MACRO=NIGHT_ALARM VARIABLE=pause_id VALUE={ps.print_duration}
       SET_GCODE_VARIABLE MACRO=NIGHT_ALARM VARIABLE=since VALUE={ps.total_duration}
       SET_GCODE_VARIABLE MACRO=NIGHT_ALARM VARIABLE=rang VALUE=0
@@ -95,7 +95,10 @@ while the job is paused and moves again as soon as it prints, while `total_durat
 the frozen `print_duration` names the pause and `total_duration` measures it. A print that resumed and
 paused again between two looks (pointed out by ReplixCast: a counter of looks misses that) comes back
 with a different `print_duration`, so the wait starts over, and a new pause can ring again after an
-earlier alarm. It looks every 5 s and rings once, between `wait` and `wait` + 10 s after the pause
+earlier alarm. The comparison allows 1 s because `get_status` recomputes `print_duration` from the clock on
+every read and the float can move in its last digit while paused; an exact `!=` read that as a new pause
+and rang a second time ([CrazyIvan on a U1, post 31](https://forum.snapmaker.com/t/44319/31)).
+It looks every 5 s and rings once, between `wait` and `wait` + 10 s after the pause
 began. Edge left: before the first extrusion `print_duration` does not move, so two pauses then would
 read as one.
 
@@ -142,6 +145,17 @@ ed7b375, PASS on 9795fa4).
 Whether a U1 with no app or browser open behaves the same is not known (the twin simulates Klippy, and
 the screen may keep its own subscription), so test the alarm once with every app closed. The
 `NIGHT_ALARM` macro half runs in Klipper and was not exercised by the twin.
+
+**Measured on hardware (CrazyIvan, U1 on `2.1.0-paxx12-pr881`, Android phone with ntfy, 2026-12-02):**
+a manufactured tangle ended in the printing anomaly report and the phone got the ntfy message a few
+minutes later ([post 30](https://forum.snapmaker.com/t/44319/30)). Then a print paused by hand with
+Fluidd closed and the PaxxMaker and ntfy apps not running: the phone rang 2 min 33 s after the pause,
+inside the 150-160 s window, so the `NIGHT_ALARM` half works with no client connected (it never needs
+the paused event). The iPad also got PaxxMaker's own paused notice almost at once, so on that U1
+something saw the pause event with no app open; whether that is PaxxMaker's notifier or a plugin that
+keeps its own subscription is not known yet. It rang a second time 150 s later
+([post 31](https://forum.snapmaker.com/t/44319/31)): that was the exact float comparison, fixed above
+with the 1 s tolerance and a test on the firmware's clock arithmetic (red before, green after).
 
 Editing `moonraker.conf` on a U1 needs only Advanced Mode (*Settings > Maintenance > Advanced Mode*),
 not root access nor the extended firmware (CrazyIvan, forum 44319/22; his own U1 runs the paxx12

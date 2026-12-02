@@ -83,6 +83,28 @@ def _macro_vars():
             for l in block.splitlines() if l.startswith("variable_")}
 
 
+def _print_stats_fw(t, events):
+    """Same as _print_stats, but with the arithmetic of 2.1.0 get_status on the reactor clock: print_duration
+    is total - init - paused, recomputed from eventtime at every read, so a paused print_duration can move
+    in its last bit between two looks. Clock values found by search: this pause reads 3 different floats.
+    Forum 44319/31 (CrazyIvan, on a U1): the phone rang at 2m33s and again 150 s later."""
+    start, init, prev = 1393.564, 73.635, 284.682
+    last_pause = None
+    for when, ev in events:
+        if when > t:
+            break
+        if ev == "pause" and last_pause is None:
+            last_pause = start + 16211.451 + when
+        elif ev == "resume" and last_pause is not None:
+            prev += start + 16211.451 + when - last_pause
+            last_pause = None
+    e = start + 16211.451 + t
+    total = e - start
+    paused = prev + (e - last_pause if last_pause is not None else 0.0)
+    return {"state": "paused" if last_pause is not None else "printing", "filename": "benchy.gcode",
+            "total_duration": total, "print_duration": total - init - paused}
+
+
 def _print_stats(t, events):
     """Klipper print_stats.get_status at time t (2.1.0 print_stats.py): print_duration freezes while
     paused, total_duration keeps running. events = [(time, "pause"|"resume")], print starts at 0."""
@@ -108,13 +130,13 @@ class DebouncedAlarm(unittest.TestCase):
     def setUp(self):
         self.wait = _macro_vars()["wait"]
 
-    def ring_times(self, events, end, phase=0.0):
+    def ring_times(self, events, end, phase=0.0, stats=_print_stats):
         env = jinja2.Environment("{%", "%}", "{", "}")
         tpl = env.from_string(_watch_template())
         v = _macro_vars()
         calls, t = [], phase
         while t <= end:
-            out = tpl.render(printer={"print_stats": _print_stats(t, events), "gcode_macro NIGHT_ALARM": dict(v)},
+            out = tpl.render(printer={"print_stats": stats(t, events), "gcode_macro NIGHT_ALARM": dict(v)},
                              action_call_remote_method=lambda m, **kw: calls.append((t, m, kw)) or "")
             for l in out.splitlines():
                 if "SET_GCODE_VARIABLE" in l:
@@ -141,6 +163,14 @@ class DebouncedAlarm(unittest.TestCase):
         for phase in (0, 1.7, 4.9):
             rings = self.ring_times([(100, "pause")], 1000, phase)
             self.assertEqual(len(rings), 1)
+            self.assertTrue(100 + self.wait <= rings[0] <= 100 + self.wait + 10, rings)
+
+    def test_pause_rings_once_on_the_firmware_clock(self):
+        for phase in (0, 0.25, 1.7, 4.9):
+            ev = [(100, "pause")]
+            self.assertGreater(len({_print_stats_fw(100 + phase + 5 * i, ev)["print_duration"] for i in range(80)}), 1)
+            rings = self.ring_times(ev, 1000, phase, _print_stats_fw)
+            self.assertEqual(len(rings), 1, rings)
             self.assertTrue(100 + self.wait <= rings[0] <= 100 + self.wait + 10, rings)
 
     def test_resume_and_new_pause_between_two_looks_restarts_the_wait(self):
