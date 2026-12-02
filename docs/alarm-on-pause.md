@@ -143,6 +143,8 @@ Whether a U1 with no app or browser open behaves the same is not known (the twin
 the screen may keep its own subscription), so test the alarm once with every app closed. The
 `NIGHT_ALARM` macro half runs in Klipper and was not exercised by the twin.
 
-Not tested: I do not own a U1, so this did not run on a printer. Two things to confirm on the machine:
-that you can edit `moonraker.conf` on your firmware (stock may need root access or the extended
-firmware), and that `/server/notifiers/list` shows the notifier after the restart.
+Editing `moonraker.conf` on a U1 needs only Advanced Mode (*Settings > Maintenance > Advanced Mode*),
+not root access nor the extended firmware (confirmed on a U1 by CrazyIvan, forum 44319/22).
+
+Not tested: I do not own a U1, so the alarm itself did not run on a printer. Still to confirm on the
+machine: that `/server/notifiers/list` shows the notifier after the restart.
