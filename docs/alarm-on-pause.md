@@ -162,6 +162,8 @@ Whether a stock U1 fires the Moonraker `paused` event with no client connected s
 hardware; the alarm here does not depend on it. It rang a second time 150 s later
 ([post 31](https://forum.snapmaker.com/t/44319/31)): that was the exact float comparison, fixed above
 with the 1 s tolerance and a test on the firmware's clock arithmetic (red before, green after).
+With that one line changed, CrazyIvan confirmed on the same U1 that it rings once per pause
+([post 38](https://forum.snapmaker.com/t/44319/38)).
 
 Editing `moonraker.conf` on a U1 needs only Advanced Mode (*Settings > Maintenance > Advanced Mode*),
 not root access nor the extended firmware (CrazyIvan, forum 44319/22; his own U1 runs the paxx12
