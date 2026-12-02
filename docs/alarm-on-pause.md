@@ -146,5 +146,22 @@ the screen may keep its own subscription), so test the alarm once with every app
 Editing `moonraker.conf` on a U1 needs only Advanced Mode (*Settings > Maintenance > Advanced Mode*),
 not root access nor the extended firmware (confirmed on a U1 by CrazyIvan, forum 44319/22).
 
+**Which file, and what survives.** In Fluidd's *Configuration* tab, create a new file `night_alarm.cfg`
+with the two Klipper blocks, and add one line, `[include night_alarm.cfg]`, to the config Klipper
+starts from, right under its first line `[include fluidd.cfg]` (anywhere above the `#*# SAVE_CONFIG`
+block works). That config is `printer.cfg` on most U1s and `printer_v2.cfg` on the ones whose main MCU
+is a gd32h757 (`/etc/init.d/S60klipper`); `http://<printer>:7125/printer/info` names it in
+`config_file`. Same idea for Moonraker if you like: the notifier block in `night_alarm.conf` and
+`[include night_alarm.conf]` in `moonraker.conf`.
+Why a file of its own, from `/etc/init.d/S48setup-lava-env` and `/home/lava/bin/systemUpgrade.sh` (2.1.0):
+- Every boot without Advanced Mode (no `/oem/printer_data/.fluidd`) puts each stock config file that
+  changed back to the original, so turning Advanced Mode off undoes edits to `printer.cfg`/`moonraker.conf`.
+- With Advanced Mode on, edits survive a reboot (CrazyIvan power-cycled to check, 44319/26).
+- A firmware upgrade deletes `/oem/.printer_data`, and the next boot copies all stock config files over
+  again, Advanced Mode or not. Edits inside `printer.cfg`/`moonraker.conf` are lost; files that are not
+  stock (`night_alarm.cfg`) and the Advanced Mode flag stay. After an upgrade, re-add the include line(s).
+
+`tests/test_config_persistence.py` runs that boot function from the 2.1.0 rootfs through the three cases.
+
 Not tested: I do not own a U1, so the alarm itself did not run on a printer. Still to confirm on the
 machine: that `/server/notifiers/list` shows the notifier after the restart.
