@@ -153,9 +153,9 @@ Fluidd closed and the PaxxMaker and ntfy apps not running: the phone rang 2 min 
 inside the 150-160 s window, so the `NIGHT_ALARM` half works with no client connected (it never needs
 the paused event). The iPad also got PaxxMaker's own paused notice almost at once with no app open. It was not a Moonraker notifier: `/server/notifiers/list` on
 that U1 shows PaxxMaker's three entries on `complete`, `error` and `cancelled` only, none on `paused`
-([post 33](https://forum.snapmaker.com/t/44319/33)). It came from PaxxMaker's Server Push: per its author, a small
+([post 33](https://forum.snapmaker.com/t/44319/33)). It came from PaxxMaker's Server Push: per DanielR1c, who answers for PaxxMaker in that repo (not paxx12 of the firmware), a small
 script on the printer that asks for the print status every few seconds and pushes pause and filament runout
-through his server ([paxxmaker-privacy#1](https://github.com/DanielR1c/paxxmaker-privacy/issues/1), via
+through the PaxxMaker server ([paxxmaker-privacy#1](https://github.com/DanielR1c/paxxmaker-privacy/issues/1), via
 [post 35](https://forum.snapmaker.com/t/44319/35)). A poll sees the state, not the Moonraker event, so it
 says nothing about the event either, and it rings on a pause that an auto refill will clear.
 Whether a stock U1 fires the Moonraker `paused` event with no client connected stays unconfirmed on
