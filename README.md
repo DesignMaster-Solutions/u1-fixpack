@@ -82,6 +82,22 @@ example prints of [u1-dryrun](https://github.com/DesignMaster-Solutions/u1-dryru
 On a print with many overhang fan changes that can leave small marks where it stops. The patch
 has no such cost.
 
+## Time left until the next pause (forum 44522)
+
+`tools/pause_eta.py` adds `M117 Next pause in N min` to the sliced file, from numbers Snapmaker Orca
+already writes: each `M73 P<pct> R<min>` carries the remaining print time, so the time to the next
+`M600`/`PAUSE`/`M601` is the remaining time now minus the remaining time at that pause. The message
+is written only when the number changes, and `M117 Last pause done` follows the last pause. Add
+`python3 /path/to/pause_eta.py` under Others > Post-processing scripts (works next to `fan_m400.py`;
+running it twice adds nothing).
+
+Where you see it: `M117` sets `display_status.message` (the U1 `printer.cfg` includes `fluidd.cfg`,
+which enables `[display_status]`), so Fluidd, Mainsail or any Moonraker client shows it. The U1
+touchscreen app is closed source and does not show `M117` today (forum 44602). The minutes are the
+slicer estimate at 1% steps, not a live measurement. `tests/run_pause_eta.py` checks a synthetic file
+and a real 2.4.1 U1 file (39 min, a pause added at 20 min left: 21 messages, 19 min down to 0).
+Not yet run on a printer.
+
 ## Start line refused on some toolheads (forum 44046)
 
 In [topic 44046](https://forum.snapmaker.com/t/44046) prints stop right at the start with
