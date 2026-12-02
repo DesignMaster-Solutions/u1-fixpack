@@ -152,8 +152,11 @@ minutes later ([post 30](https://forum.snapmaker.com/t/44319/30)). Then a print 
 Fluidd closed and the PaxxMaker and ntfy apps not running: the phone rang 2 min 33 s after the pause,
 inside the 150-160 s window, so the `NIGHT_ALARM` half works with no client connected (it never needs
 the paused event). The iPad also got PaxxMaker's own paused notice almost at once, so on that U1
-something saw the pause event with no app open; whether that is PaxxMaker's notifier or a plugin that
-keeps its own subscription is not known yet. It rang a second time 150 s later
+something saw the pause event with no app open. It was not a Moonraker notifier: `/server/notifiers/list` on
+that U1 shows PaxxMaker's three entries on `complete`, `error` and `cancelled` only, none on `paused`
+([post 33](https://forum.snapmaker.com/t/44319/33)), so the notice came through PaxxMaker's own path.
+Whether a stock U1 fires the Moonraker `paused` event with no client connected stays unconfirmed on
+hardware; the alarm here does not depend on it. It rang a second time 150 s later
 ([post 31](https://forum.snapmaker.com/t/44319/31)): that was the exact float comparison, fixed above
 with the 1 s tolerance and a test on the firmware's clock arithmetic (red before, green after).
 
