@@ -127,7 +127,7 @@ leaves 37 s above that, so the alarm comes between 150 and 160 s after a pause n
 test holds the measured 113 s refill silent. One machine, one measurement: raise it if yours is slower.
 
 Run end to end on Snapmaker's own Moonraker, with a simulated runout (2026-12-01): `tests/twin_notifier.py`
-starts [U1 Twin](https://github.com/coo001/u1-twin) (45d7c90, [topic 44609](https://forum.snapmaker.com/t/44609))
+starts [U1 Twin](https://github.com/coo001/u1-twin) ([topic 44609](https://forum.snapmaker.com/t/44609); since 2026-12-02 on 26cc771, whose `--extra-conf` takes the `[notifier]` blocks exactly as pasted from this page, and the test exits 1 on FAIL: rerun gave PASS with a dashboard, rc 1 with none)
 with the pinned [u1-moonraker ed7b375](https://github.com/Snapmaker/u1-moonraker/tree/ed7b375) and its
 apprise 1.8.0, loads both `[notifier]` blocks of this page pointed at a local `json://` listener, starts a
 job, lets the twin trip the e2 runout sensor (print_stats goes printing -> paused) and cancels it. With a

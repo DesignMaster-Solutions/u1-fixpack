@@ -62,17 +62,15 @@ def main():
     a = ap.parse_args()
     threading.Thread(target=HTTPServer(("127.0.0.1", HOOK_PORT), Hook).serve_forever, daemon=True).start()
     data = tempfile.mkdtemp(prefix="twin-notifier-")
-    launcher = (
-        "import sys; from u1twin import cli; "
-        f"cli.CONF += {NOTIFIERS.replace(chr(123), chr(123) * 2).replace(chr(125), chr(125) * 2)!r}; "  # CONF goes through str.format
-        "sys.exit(cli.main(sys.argv[1:]))"
-    )
+    extra = os.path.join(data, "notifiers.conf")
+    with open(extra, "w") as f:
+        f.write(NOTIFIERS)  # verbatim, as docs/alarm-on-pause.md says to paste it (needs u1-twin >= 26cc771)
     args = ["up", "--scenario", "idle", "--on-start", "filament_runout", "--data", data, "--port", str(a.port),
-            "--moonraker", a.moonraker, "--python", a.python]
+            "--moonraker", a.moonraker, "--python", a.python, "--extra-conf", extra]
     if sys.platform == "darwin":
         args += ["--shim", os.path.join(a.twin, "shim")]
     log = open(os.path.join(data, "twin.log"), "w")
-    twin = subprocess.Popen([a.python, "-c", launcher, *args], cwd=a.twin, stdout=log, stderr=subprocess.STDOUT,
+    twin = subprocess.Popen([a.python, "-m", "u1twin", *args], cwd=a.twin, stdout=log, stderr=subprocess.STDOUT,
                             env={**os.environ, "PYTHONPATH": a.twin})
     base = f"http://127.0.0.1:{a.port}"
     states = []
@@ -118,6 +116,7 @@ def main():
           and all("twin_4color_cube.gcode" in b for b in r1)
           and len(r2) == 1 and r2[0].startswith("U1 cancelled"))
     print("PASS" if ok else f"FAIL (twin log: {data}/twin.log)")
+    return 0 if ok else 1
     return 0 if ok else 1
 
 
