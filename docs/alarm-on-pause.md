@@ -176,6 +176,14 @@ block works). That config is `printer.cfg` on most U1s and `printer_v2.cfg` on t
 is a gd32h757 (`/etc/init.d/S60klipper`); `http://<printer>:7125/printer/info` names it in
 `config_file`. Same idea for Moonraker if you like: the notifier block in `night_alarm.conf` and
 `[include night_alarm.conf]` in `moonraker.conf`.
+Not at the end of `printer.cfg`: the file ends with the `#*# SAVE_CONFIG` block (`[bed_mesh default]`
+in the stock file), and a line after it makes Klipper drop that whole block ("modifications after
+header" in `klippy/configfile.py`, 2.1.0; `tests/test_include_placement.py` runs that function on both
+stock files). Adding the line to both `printer.cfg` and `printer_v2.cfg` is harmless, only one is loaded.
+Restart both services: in Fluidd, *Save & Restart* on any `.cfg` restarts Klipper only, and only
+`moonraker.conf` restarts Moonraker, so the notifier shows up only after *Save & Restart* on
+`moonraker.conf` (with no change in it, if the block lives in its own file) or a power cycle.
+A step-by-step for both firmwares, written by CrazyIvan, is in [post 39](https://forum.snapmaker.com/t/44319/39).
 Why a file of its own, from `/etc/init.d/S48setup-lava-env` and `/home/lava/bin/systemUpgrade.sh` (2.1.0):
 - Every boot without Advanced Mode (no `/oem/printer_data/.fluidd`) puts each stock config file that
   changed back to the original, so turning Advanced Mode off undoes edits to `printer.cfg`/`moonraker.conf`.
