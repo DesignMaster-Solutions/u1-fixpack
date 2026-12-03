@@ -1,6 +1,12 @@
 name: test
 on: [push, pull_request]
 jobs:
+  orca-thumbnail-color:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Real Orca thumbnail color helper, stock red and PR green
+        run: python3 tests/prove_orca_thumbnail.py "$RUNNER_TEMP/orca-color-proof"
   phase3:
     runs-on: ubuntu-latest
     steps:

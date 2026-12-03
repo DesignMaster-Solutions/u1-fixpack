@@ -154,6 +154,20 @@ second project from the issue: 316 keys out. A key the project does not carry ta
 default on import. A preset whose parent is a system preset needs none of this: that parent ships
 with the slicer.
 
+## Black G-code thumbnail color regression (Orca PR #1325)
+
+[Snapmaker Orca PR #1325](https://github.com/Snapmaker/OrcaSlicer/pull/1325) addresses
+[an owner's unreadable black preview](https://forum.snapmaker.com/t/44554).
+The previous test checked the export flag but did not execute the color adjustment.
+The new proof compiles the original C++ helper, color class, and floor selector from
+pinned sources, avoiding the GUI/nanosvg linker conflict. Fifty checks cover black,
+dark grey, alpha boundaries, bright channels, the legacy scene path, and all four
+G-code/no-light combinations. Stock fails; the PR passes.
+
+[Reproduction, mutation results, source hashes and limits](docs/evidence/orca-thumbnail-20261203/README.md).
+This checks color values before rendering, not OpenGL pixels, painted/LOD rendering,
+or readability on a physical U1 screen.
+
 ## Phase3 feeder ramp regression (PR #39)
 
 The phase3 retry motor ramp now has an executable regression on the actual firmware block:

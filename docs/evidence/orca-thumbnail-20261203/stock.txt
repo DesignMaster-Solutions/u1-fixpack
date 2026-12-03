@@ -1,0 +1,13 @@
+50 color checks; 12 channel failures
+black channel 0: got 0.2, expected 0.4
+black channel 1: got 0.2, expected 0.4
+black channel 2: got 0.2, expected 0.4
+dark semi-transparent channel 0: got 0.2, expected 0.4
+dark semi-transparent channel 1: got 0.2, expected 0.4
+dark semi-transparent channel 2: got 0.2, expected 0.4
+grey between floors channel 0: got 0.3, expected 0.4
+grey between floors channel 1: got 0.3, expected 0.4
+grey between floors channel 2: got 0.3, expected 0.4
+at alpha threshold channel 0: got 0.2, expected 0.4
+at alpha threshold channel 1: got 0.2, expected 0.4
+at alpha threshold channel 2: got 0.2, expected 0.4

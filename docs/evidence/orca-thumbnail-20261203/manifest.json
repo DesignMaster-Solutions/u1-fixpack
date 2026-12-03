@@ -1,0 +1,63 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "sources": {
+    "stock": {
+      "src/libslic3r/Color.hpp": {
+        "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/OrcaSlicer/5e55489d183760c465c1fa114989c421c64e9b6c/src/libslic3r/Color.hpp",
+        "sha256": "8914571c3fa500aca70c96ca3cf8f704ccfc0c8fd788b214f781207446a49b72"
+      },
+      "src/libslic3r/Color.cpp": {
+        "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/OrcaSlicer/5e55489d183760c465c1fa114989c421c64e9b6c/src/libslic3r/Color.cpp",
+        "sha256": "33d15a19952606ab96c086807240b32cb5e952ff1bc5214ec8911c36832470d0"
+      },
+      "src/slic3r/GUI/3DScene.cpp": {
+        "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/OrcaSlicer/5e55489d183760c465c1fa114989c421c64e9b6c/src/slic3r/GUI/3DScene.cpp",
+        "sha256": "28665a1c867aaea0c65cb49198bbb38f23c34004ce3ecdd33d427e8cc6feca00"
+      },
+      "src/slic3r/GUI/GLCanvas3D.cpp": {
+        "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/OrcaSlicer/5e55489d183760c465c1fa114989c421c64e9b6c/src/slic3r/GUI/GLCanvas3D.cpp",
+        "sha256": "5bf4aca52fbe551d9728b81b76ca47d6983733a263e2dc5fee2aee34c8874c2b"
+      }
+    },
+    "fixed": {
+      "src/libslic3r/Color.hpp": {
+        "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/OrcaSlicer/22ea9a9a38c7d452ff1e2156fa76e5af0d9e13b3/src/libslic3r/Color.hpp",
+        "sha256": "8914571c3fa500aca70c96ca3cf8f704ccfc0c8fd788b214f781207446a49b72"
+      },
+      "src/libslic3r/Color.cpp": {
+        "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/OrcaSlicer/22ea9a9a38c7d452ff1e2156fa76e5af0d9e13b3/src/libslic3r/Color.cpp",
+        "sha256": "33d15a19952606ab96c086807240b32cb5e952ff1bc5214ec8911c36832470d0"
+      },
+      "src/slic3r/GUI/3DScene.cpp": {
+        "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/OrcaSlicer/22ea9a9a38c7d452ff1e2156fa76e5af0d9e13b3/src/slic3r/GUI/3DScene.cpp",
+        "sha256": "8d281306391ce137eca480280e0e56b22d7dc996548a71197bccbf2c997f5572"
+      },
+      "src/slic3r/GUI/GLCanvas3D.cpp": {
+        "url": "https://raw.githubusercontent.com/DesignMaster-Solutions/OrcaSlicer/22ea9a9a38c7d452ff1e2156fa76e5af0d9e13b3/src/slic3r/GUI/GLCanvas3D.cpp",
+        "sha256": "274c253f12e453e70a932fea653c73553d78d7b1dc338325f929c35c2d0424a9"
+      }
+    }
+  },
+  "results": {
+    "stock": "failed",
+    "fixed": "passed"
+  },
+  "mutation": {
+    "counts": {
+      "invalid": 115,
+      "failed": 67,
+      "passed": 9
+    },
+    "survivors": [
+      "subject.mutant.117.cpp",
+      "subject.mutant.141.cpp",
+      "subject.mutant.142.cpp",
+      "subject.mutant.148.cpp",
+      "subject.mutant.82.cpp",
+      "subject.mutant.83.cpp",
+      "subject.mutant.84.cpp",
+      "subject.mutant.90.cpp",
+      "subject.mutant.91.cpp"
+    ]
+  }
+}
