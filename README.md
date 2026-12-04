@@ -22,6 +22,32 @@ Each bug in this pack gets three things:
 The patches are offered upstream as pull requests, and are small enough to apply
 on top of custom firmware builds.
 
+## Where the fixes stand upstream (3 Dec 2026)
+
+Pull requests opened from this work in Snapmaker's repos, counted with `gh pr list --author`:
+
+| Repo | Opened | Merged | Open | Closed |
+|---|---|---|---|---|
+| [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer/pulls?q=author%3Aalandebortolo) | 54 | 2 | 50 | 2 |
+| [Snapmaker/u1-klipper](https://github.com/Snapmaker/u1-klipper/pulls?q=author%3Aalandebortolo) | 9 | 0 | 9 | 0 |
+| [Snapmaker/u1-moonraker](https://github.com/Snapmaker/u1-moonraker/pulls?q=author%3Aalandebortolo) | 4 | 0 | 4 | 0 |
+| [Snapmaker/snapmaker-profiles](https://github.com/Snapmaker/snapmaker-profiles/pulls?q=author%3Aalandebortolo) | 2 | 0 | 2 | 0 |
+
+Accepted so far:
+
+- [OrcaSlicer#1322](https://github.com/Snapmaker/OrcaSlicer/pull/1322), OpenSCAD 3MF colors
+  land on the right filaments. Reported by an owner in [forum 44604](https://forum.snapmaker.com/t/44604);
+  the cause was read in `bbs_3mf.cpp` with a real OpenSCAD export, which ships in the PR as a test file.
+  A Snapmaker maintainer asked for it against a branch they made for internal testing
+  (`fix-3mf-colorgroup-pindex`) and merged it there on 3 Dec 2026. It is not in Snapmaker Orca
+  `main` or a release yet, and the reporter has not confirmed it on his own model.
+- [OrcaSlicer#1237](https://github.com/Snapmaker/OrcaSlicer/pull/1237), macOS CI: the deps build
+  unlinks Homebrew's zstd instead of uninstalling it, which had broken every macOS run without a
+  deps cache. Merged into `main` on 30 Nov 2026.
+
+Open is not accepted: each open PR states in its own Limits what was compiled, tested and not tried
+on a printer.
+
 ## Bugs in scope
 
 | Issue | What U1 owners see | Status |
