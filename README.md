@@ -40,7 +40,11 @@ Accepted so far:
   the cause was read in `bbs_3mf.cpp` with a real OpenSCAD export, which ships in the PR as a test file.
   A Snapmaker maintainer asked for it against a branch they made for internal testing
   (`fix-3mf-colorgroup-pindex`) and merged it there on 3 Dec 2026. It is not in Snapmaker Orca
-  `main` or a release yet, and the reporter has not confirmed it on his own model.
+  `main` or a release yet. On 4 Dec the reporter sent two exports of his own model
+  ([comment](https://github.com/Snapmaker/OrcaSlicer/pull/1322#issuecomment-7401349855)), loaded on the
+  merged head 52a07a1 and on the official 2.4.2: with one part per color, 2.4.2 puts all 4 parts on
+  filament 1 and the fix puts them on filaments 1, 2, 3, 4. With every color in one part (color per
+  triangle) the fix still gives filament 1 to the whole part: not covered yet, follow-up offered.
 - [OrcaSlicer#1237](https://github.com/Snapmaker/OrcaSlicer/pull/1237), macOS CI: the deps build
   unlinks Homebrew's zstd instead of uninstalling it, which had broken every macOS run without a
   deps cache. Merged into `main` on 30 Nov 2026.
