@@ -59,6 +59,19 @@ Accepted so far:
 Open is not accepted: each open PR states in its own Limits what was compiled, tested and not tried
 on a printer.
 
+Added 5 Dec 2026, still open. [OrcaSlicer#1317](https://github.com/Snapmaker/OrcaSlicer/issues/1317)
+(cpearman2536, Snapmaker Orca 2.4.2 on Windows, U1 0.4 mm): Sync Filament Information assigns
+Generic PETG. The Device tab shows the third-party RFID tag (Elegoo PETG Pro, programmed with
+SpoolPainter). Direct Override and Match Mapping both do it, and syncing again after picking the
+branded preset by hand puts Generic back. A custom preset whose name matches the Device tab did
+not change that. [OrcaSlicer#1323](https://github.com/Snapmaker/OrcaSlicer/pull/1323) matches the
+user's compatible preset by that base name after the system preset and before Generic; a system
+preset still wins when both exist. On the move-only commit 7d629bf the new case fails
+(`Generic PETG @U1 0.4 nozzle` instead of `Elegoo PETG Pro @U1`). On head 452e520, Ubuntu 24.04
+WSL Release against upstream/main 5e55489d, build rc=0 and `ctest` `RFID|Generic stays exact|3mf`
+is 4/4, including `Synced RFID filament picks the user's preset before Generic`. Not run on a U1
+with a third-party RFID tag. Recorded on the PR on 3 Dec 2026.
+
 ## Bugs in scope
 
 | Issue | What U1 owners see | Status |
