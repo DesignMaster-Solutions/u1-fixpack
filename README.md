@@ -81,6 +81,18 @@ match the slot keeps the preset it had. I asked for the Device tab name and type
 ([comment](https://github.com/Snapmaker/OrcaSlicer/issues/1317#issuecomment-7459149985)) to
 confirm which case it is. Not reproduced here.
 
+Added 8 Dec 2026: sym0nd0's answer settled the second case. Moonraker sends vendor `Generic`, type
+`PLA` for both slots ([comment](https://github.com/Snapmaker/OrcaSlicer/issues/1317#issuecomment-7525873196));
+the Spoolman names never reach the sync, so #1323 does not apply here. Their test
+([comment](https://github.com/Snapmaker/OrcaSlicer/issues/1317#issuecomment-7528136497)): on the stock
+U1 printer both slots sync as `Generic PLA`; on their own printer preset ("Dragon") both go back to
+`123-3D ASA`. The cause is a user printer preset that does not inherit from the system U1 printer,
+so no system filament preset is compatible and the slot keeps its old preset while the app says
+"successfully synced". [OrcaSlicer#1345](https://github.com/Snapmaker/OrcaSlicer/pull/1345) (open)
+logs each unmatched slot and replaces that message with a warning that lists the slots and points at
+the printer preset's inheritance. Built on Ubuntu 24.04 WSL against upstream/main 5e55489d, rc=0; no
+unit test (GUI handler), warning not yet seen on screen, not run against a U1.
+
 ## Bugs in scope
 
 | Issue | What U1 owners see | Status |
