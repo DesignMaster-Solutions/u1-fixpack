@@ -22,13 +22,13 @@ Each bug in this pack gets three things:
 The patches are offered upstream as pull requests, and are small enough to apply
 on top of custom firmware builds.
 
-## Where the fixes stand upstream (3 Dec 2026)
+## Where the fixes stand upstream (11 Dec 2026)
 
 Pull requests opened from this work in Snapmaker's repos, counted with `gh pr list --author`:
 
 | Repo | Opened | Merged | Open | Closed |
 |---|---|---|---|---|
-| [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer/pulls?q=author%3Aalandebortolo) | 54 | 2 | 50 | 2 |
+| [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer/pulls?q=author%3Aalandebortolo) | 56 | 3 | 51 | 2 |
 | [Snapmaker/u1-klipper](https://github.com/Snapmaker/u1-klipper/pulls?q=author%3Aalandebortolo) | 9 | 0 | 9 | 0 |
 | [Snapmaker/u1-moonraker](https://github.com/Snapmaker/u1-moonraker/pulls?q=author%3Aalandebortolo) | 4 | 0 | 4 | 0 |
 | [Snapmaker/snapmaker-profiles](https://github.com/Snapmaker/snapmaker-profiles/pulls?q=author%3Aalandebortolo) | 2 | 0 | 2 | 0 |
@@ -45,13 +45,16 @@ Accepted so far:
   merged head 52a07a1 and on the official 2.4.2: with one part per color, 2.4.2 puts all 4 parts on
   filament 1 and the fix puts them on filaments 1, 2, 3, 4. With every color in one part (color per
   triangle) the fix still gives filament 1 to the whole part. That case is now
-  [OrcaSlicer#1330](https://github.com/Snapmaker/OrcaSlicer/pull/1330) (open, against the same branch):
+  [OrcaSlicer#1330](https://github.com/Snapmaker/OrcaSlicer/pull/1330) (merged into the same branch on 7 Dec 2026):
   each triangle keeps its OpenSCAD color as paint, the part takes the majority color. On his one-part
   export the part lands on filament 2 (green) with the white, yellow and brown triangles painted 2, 3
   and 4; the separate-parts export is unchanged. Built (Release, WSL) and tested: `ctest` 5/5, the new
   tests fail on the #1322 code. The two review points (filaments 18 and up lost their color, a per-triangle
   buffer allocated for meshes with no colors) were fixed in b2d1a56 with a 20-color test file that fails
-  4 of 13 checks before the fix.
+  4 of 13 checks before the fix. The maintainer who merged it
+  ([comment](https://github.com/Snapmaker/OrcaSlicer/pull/1330#issuecomment-7474868715)) checked the paint encoding
+  against `TriangleSelector::serialize()`, including filaments past 17, took it as their base ("We'll take this as the base"),
+  moved the remaining support work to their internal team and wrote: "This is a real improvement for OpenSCAD users."
 - [OrcaSlicer#1237](https://github.com/Snapmaker/OrcaSlicer/pull/1237), macOS CI: the deps build
   unlinks Homebrew's zstd instead of uninstalling it, which had broken every macOS run without a
   deps cache. Merged into `main` on 30 Nov 2026.
