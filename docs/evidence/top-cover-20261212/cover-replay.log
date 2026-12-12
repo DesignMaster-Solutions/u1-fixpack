@@ -1,0 +1,9 @@
+plugin.py: auto: end line kept; PASS
+plugin.py: keep-warm: end line removed; PASS
+plugin.py: weak: end line removed; PASS
+plugin.py: off: end line removed; PASS
+script.py: auto: end line kept; PASS
+script.py: keep-warm: end line removed; PASS
+script.py: weak: end line removed; PASS
+script.py: off: end line removed; PASS
+8/8 offline cover cases passed; no UI, upload or hardware test

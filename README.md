@@ -1,11 +1,23 @@
 # U1 Fix Pack
 
-Reproduce, fix and regression-test open bugs in Snapmaker's U1 firmware
-(`Snapmaker/u1-klipper`), on the real firmware code, with no printer on the desk.
+U1 owners lose prints or cannot tell which fan or filament setting the firmware will use.
+I reproduce those reports, test fixes and document workarounds on Snapmaker's own
+firmware code (`Snapmaker/u1-klipper`), with no printer on the desk.
 
 Entered in the Snapmaker Innovation Fund, Phase 2:
 [U1 Fix Pack on the Snapmaker forum](https://forum.snapmaker.com/t/44036). If you
 try a patch on a physical U1, please report it there or in an issue here, either way.
+
+**12 Dec: a U1 owner's top-cover question, now reproducible here.** rcthomps wanted
+ten minutes of exhaust after an ASA/PA print and asked whether the workaround also
+works in regular OrcaSlicer with a send plugin. The [case report and replay](docs/evidence/top-cover-20261212/README.md)
+connect his [question](https://forum.snapmaker.com/t/44688/3) and
+[follow-up](https://forum.snapmaker.com/t/44688/5) to the firmware output and eight
+Set & Send compatibility checks. Auto preserves the end line; choosing a mode
+manually or turning Top Cover off removes it. This is an offline-tested workaround,
+not a firmware patch, a measured ventilation benefit or a confirmed print on his U1.
+It supports the Fund's **U1 Ecosystem Contribution** criterion; the separate
+physical-U1 validation requirement remains unmet by this replay.
 
 Demo video, 2.5 minutes (real firmware output from `docs/evidence/`, synthetic voice; script in
 `video/demo.json`): https://designmaster-solutions.github.io/u1-fixpack/demo.mp4
