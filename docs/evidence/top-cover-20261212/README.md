@@ -13,7 +13,9 @@
 > `M106 P3 S178` in [43904](https://forum.snapmaker.com/t/43904).
 > Open point: the published `printer.cfg` has had no P3 fan since 1.3.0, so the
 > route from `M106 P3` to the cover on that machine is inferred, not shown in source.
-> The corrected workaround has not been confirmed on a physical U1 yet.
+> **13 Dec: confirmed by the owner.** After printing with the re-sliced file he wrote
+> [“That worked, thanks for your help.”](https://forum.snapmaker.com/t/44688/11)
+> This is his report from his U1; I did not see the fan or the timing myself.
 >
 > **Later the same day: the owner's re-sliced file has the right ending.** They unticked
 > the option and shared the G-code in [44688/9](https://forum.snapmaker.com/t/44688/9)
@@ -145,8 +147,9 @@ diagnosis, workaround, compatibility replay and this reproducible report.
 ## Limits and next evidence
 
 No printer connection, upload, physical print, sensor reading, airflow or emissions
-measurement was performed. No upstream change, release or physical-user success is
-claimed. This does **not** satisfy the rules' separate **Project Completeness**
-requirement for physical U1 validation. The next useful evidence is the owner's
-fan behavior when he prints the re-sliced file, and whether `M106 P3 S178` sent from the
+measurement was performed. No upstream change or release is
+claimed. The one physical result is the owner's own report in
+[44688/11](https://forum.snapmaker.com/t/44688/11) that the corrected workaround worked;
+it covers this slicer setting on his U1, not the firmware patches in this repo, and
+gives no timing or airflow figure. Still open: whether `M106 P3 S178` sent from the
 console moves the exhaust on that firmware version.

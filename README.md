@@ -18,9 +18,12 @@ manually or turning Top Cover off removes it. This is an offline-tested workarou
 not a firmware patch, a measured ventilation benefit or a confirmed print on his U1.
 **Update:** the owner tried it and the exhaust kept running; the filament preset's air
 filtration option adds `M106 P3 S178` after `PRINT_END`. The report has the corrected
-diagnosis, still awaiting the owner's confirmation.
-It supports the Fund's **U1 Ecosystem Contribution** criterion; the separate
-physical-U1 validation requirement remains unmet by this replay.
+diagnosis. **13 Dec:** after unticking that option and re-slicing, the owner
+replied [“That worked, thanks for your help.”](https://forum.snapmaker.com/t/44688/11),
+his own report from his U1, not a measurement of mine.
+It supports the Fund's **U1 Ecosystem Contribution** criterion. The owner's
+report is one physical-U1 result for a slicer-setting workaround; it is not a
+validation of the firmware patches below, which still lack a physical run.
 
 Demo video, 2.5 minutes (real firmware output from `docs/evidence/`, synthetic voice; script in
 `video/demo.json`): https://designmaster-solutions.github.io/u1-fixpack/demo.mp4
