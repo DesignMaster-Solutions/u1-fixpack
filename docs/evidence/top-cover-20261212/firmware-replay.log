@@ -1,4 +1,7 @@
 stock ASA end      (t s, exhaust, inner): [(1, 0, 0.6), (300, 0, 0.6), (599, 0, 0.6), (601, 0, 0)]
 ASA + end line     (t s, exhaust, inner): [(1, 1.0, 0), (300, 1.0, 0), (599, 1.0, 0), (601, 0, 0)] alarm False
 fresh PLA print end (t s, exhaust, inner): [(1, 0, 0), (300, 0, 0), (599, 0, 0), (601, 0, 0)]
+stock end + P3 S178 : [(1, 0.7, 0.6), (900, 0.7, 0), (3600, 0.7, 0)]
+end line + P3 S178  : [(1, 0.7, 0), (900, 0.7, 0), (3600, 0.7, 0)]
+end line + P3 S0    : [(1, 0, 0), (900, 0, 0), (3600, 0, 0)]
 PASS

@@ -1,5 +1,20 @@
 # Ten minutes of exhaust after an ASA print: an owner's question made reproducible
 
+> **Update, 12 Dec (US time): the owner tried it and the exhaust did not stop.**
+> The owner's [console](https://forum.snapmaker.com/t/44688/7) shows the end line working
+> (COOL CHAMBER with DELAY_OFF=600, then IDLE with EXHAUST_FAN_DELAY_OFF=600), yet
+> the fan kept running. The end line alone is **not sufficient**. With "Activate air
+> filtration" ticked in the filament preset, the slicer writes `M106 P3 S178` (70%)
+> after the machine end G-code, so after `PRINT_END`. A new exhaust speed cancels the
+> pending off-timer. The replay below now includes that command and reproduces the
+> owner's two photos: 70% / 60% at the end, 70% / 0% after 15 minutes.
+> [My correction](https://forum.snapmaker.com/t/44688/8) is to untick that option;
+> setting it to 0% would stop the fan at once. Another owner reported the same
+> `M106 P3 S178` in [43904](https://forum.snapmaker.com/t/43904).
+> Open point: the published `printer.cfg` has had no P3 fan since 1.3.0, so the
+> route from `M106 P3` to the cover on that machine is inferred, not shown in source.
+> The corrected workaround has not been confirmed on a physical U1 yet.
+
 rcthomps wants the U1 top cover to exhaust for ten minutes after ASA/PA prints,
 without changing the end behavior of his PLA/PETG profiles. He supplied photos and
 asked for that behavior in [forum 44688/3](https://forum.snapmaker.com/t/44688/3),
@@ -20,8 +35,8 @@ My [first answer](https://forum.snapmaker.com/t/44688/4) proposes an end-G-code 
 my [compatibility answer](https://forum.snapmaker.com/t/44688/6) distinguishes the
 two slicers. The owner called the plugin "Snap Send"; I explicitly assumed
 [LayerLab Set & Send](https://layerlab.store/pages/set-and-send), not a confirmed
-plugin identity or version on his machine. As checked on 12 Dec, there is no
-subsequent confirmation that the workaround ran on his printer.
+plugin identity or version on his machine. The owner later ran the end line on
+the printer; see the update above for the result.
 
 The firmware replay runs `Purifier` methods from the unmodified
 [`purifier.py` at 7ac453b](https://github.com/Snapmaker/u1-klipper/blob/7ac453b50fe6779b2ec0b759038a17da5e6d671d/klippy/extras/purifier.py).
@@ -40,6 +55,15 @@ These are normalized fan commands, **not measured airflow**. No cooling alarm wa
 reported in the simulated workaround run. The separate PLA case starts from a
 fresh object; it is not evidence of settings surviving an ASA-to-PLA transition
 on the same printer. See [firmware-replay.log](firmware-replay.log).
+
+With `M106 P3` applied after the idle transition (called directly as
+`set_exhaust_fan_speed`, see the open point above):
+
+| Seconds | Stock end + S178 | End line + S178 | End line + S0 |
+|---|---|---|---|
+| 1 | 0.7 / 0.6 | 0.7 / 0 | 0 / 0 |
+| 900 | 0.7 / 0 | 0.7 / 0 | 0 / 0 |
+| 3600 | 0.7 / 0 | 0.7 / 0 | 0 / 0 |
 
 ## Workaround and compatibility
 
@@ -112,6 +136,5 @@ No printer connection, upload, physical print, sensor reading, airflow or emissi
 measurement was performed. No upstream change, release or physical-user success is
 claimed. This does **not** satisfy the rules' separate **Project Completeness**
 requirement for physical U1 validation. The next useful evidence is the owner's
-console output for COOL CHAMBER with DELAY_OFF=600 followed by IDLE with
-EXHAUST_FAN_DELAY_OFF=600, and observed fan behavior on the intended firmware and
-plugin version. There is no need to repeat the already answered question.
+fan behavior with air filtration unticked, and whether `M106 P3 S178` sent from the
+console moves the exhaust on that firmware version.

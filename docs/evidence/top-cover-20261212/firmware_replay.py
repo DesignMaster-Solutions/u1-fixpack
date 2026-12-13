@@ -51,15 +51,16 @@ def tick(p, r, secs):  # run the periodic mode handler once per second and fire 
         for cb, fn in (('ex', p._exhaust_delay_timer_cb), ('in', p._inner_delay_timer_cb)):
             if r.timers.get(cb, 9e99) <= r.t: r.timers[cb] = 9e99; fn(r.t)
 
-def run(end_line, start=('MODE', 3)):
+def run(end_line, start=('MODE', 3), p3=None, at_s=(1, 300, 599, 601)):
     p, r = purifier()
     if start == ('MODE', 3): p._setup_hot_chamber_mode(G(MODE=3, DESIRE_TEMP=45, FAN_SPEED=0.6, DELAY_OFF=600))
     else: p._setup_cool_chamber_mode(G(MODE=1, DESIRE_TEMP=45, ALARM_TEMP=51, FAN_SPEED=0.6, DELAY_OFF=0))
     tick(p, r, 30)                                   # printing
     if end_line: p._setup_cool_chamber_mode(G(**end_line)); tick(p, r, 90)   # machine end G-code, then ~90 s of PRINT_END moves/unload
     p.print_stats.state = 'complete'; p._setup_idle_mode(G())                 # PRINT_END: SET_PURIFIER_MODE MODE=0
+    if p3 is not None: p.set_exhaust_fan_speed(p3)   # effect seen on the owner's U1: slicer's M106 P3 written after PRINT_END
     out = []
-    for at in (1, 300, 599, 601):
+    for at in at_s:
         tick(p, r, at - (out[-1][0] if out else 0))
         out.append((at, p._exhaust_fan.speed, p._inner_fan.speed))
     return out, p.critical_temp_reported, p.config_info
@@ -73,4 +74,11 @@ print('ASA + end line     (t s, exhaust, inner):', got, 'alarm', alarm)
 ok &= got[0][1] == 1.0 and got[2][1] == 1.0 and got[3][1] == 0 and all(i == 0 for _, _, i in got) and not alarm
 pla, _, _ = run(None, start=('MODE', 1))
 print('fresh PLA print end (t s, exhaust, inner):', pla); ok &= pla[0][1] == 0
+late = (1, 900, 3600)
+seen, _, _ = run(None, p3=178 / 255, at_s=late)
+print('stock end + P3 S178 :', [(t, round(e, 2), i) for t, e, i in seen]); ok &= round(seen[0][1], 2) == 0.7 and seen[0][2] == 0.6 and round(seen[1][1], 2) == 0.7 and seen[1][2] == 0
+stuck, _, _ = run(fix, p3=178 / 255, at_s=late)
+print('end line + P3 S178  :', [(t, round(e, 2), i) for t, e, i in stuck]); ok &= round(stuck[2][1], 2) == 0.7
+zero, _, _ = run(fix, p3=0, at_s=late)
+print('end line + P3 S0    :', zero); ok &= zero[0][1] == 0
 print('PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)

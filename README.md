@@ -16,6 +16,9 @@ connect his [question](https://forum.snapmaker.com/t/44688/3) and
 Set & Send compatibility checks. Auto preserves the end line; choosing a mode
 manually or turning Top Cover off removes it. This is an offline-tested workaround,
 not a firmware patch, a measured ventilation benefit or a confirmed print on his U1.
+**Update:** the owner tried it and the exhaust kept running; the filament preset's air
+filtration option adds `M106 P3 S178` after `PRINT_END`. The report has the corrected
+diagnosis, still awaiting the owner's confirmation.
 It supports the Fund's **U1 Ecosystem Contribution** criterion; the separate
 physical-U1 validation requirement remains unmet by this replay.
 

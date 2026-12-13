@@ -5,6 +5,10 @@
 **Ready for this evidence update. Not ready to claim the whole Cash Fund entry
 satisfies every criterion:** physical-U1 validation remains missing.
 
+**Superseded in part (after forum 44688/7):** the owner ran the end line and the
+exhaust did not stop. The README opens with that result and the corrected diagnosis
+(`M106 P3 S178` after `PRINT_END`); the corrected workaround is unconfirmed on hardware.
+
 ## Blockers
 
 None for publishing the bounded offline report. Physical validation is an unresolved
