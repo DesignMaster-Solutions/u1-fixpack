@@ -14,6 +14,15 @@
 > Open point: the published `printer.cfg` has had no P3 fan since 1.3.0, so the
 > route from `M106 P3` to the cover on that machine is inferred, not shown in source.
 > The corrected workaround has not been confirmed on a physical U1 yet.
+>
+> **Later the same day: the owner's re-sliced file has the right ending.** They unticked
+> the option and shared the G-code in [44688/9](https://forum.snapmaker.com/t/44688/9)
+> (Snapmaker Orca 2.4.2, ABS, 13m54s). It has no `M106 P3`, and the end line sits
+> before `PRINT_END`. Replaying that file's own commands gives 10 minutes of exhaust,
+> then off ([owner-file-replay.log](owner-file-replay.log)). With `M106 P3 S178` put
+> back after `PRINT_END`, the replay reports that the exhaust never stops. I asked for
+> a test print ([44688/10](https://forum.snapmaker.com/t/44688/10)) and gave the other
+> owner the same setting ([43904/2](https://forum.snapmaker.com/t/43904/2)).
 
 rcthomps wants the U1 top cover to exhaust for ten minutes after ASA/PA prints,
 without changing the end behavior of his PLA/PETG profiles. He supplied photos and
@@ -42,7 +51,9 @@ The firmware replay runs `Purifier` methods from the unmodified
 [`purifier.py` at 7ac453b](https://github.com/Snapmaker/u1-klipper/blob/7ac453b50fe6779b2ec0b759038a17da5e6d671d/klippy/extras/purifier.py).
 Fans, reactor time, configuration storage and a constant 50 C chamber are simulated.
 The relative tachometer import is replaced with `None`; it is not exercised.
-Mode setup methods are called directly; this does not parse or slice G-code.
+Mode setup methods are called directly. With a sliced file as second argument, the
+replay reads that file's `SET_PURIFIER_MODE` and post-`PRINT_END` `M106 P3` lines;
+it does not slice, and it ignores every other command.
 
 | Seconds after simulated PRINT_END idle transition | Stock ASA exhaust / inner | With end line exhaust / inner |
 |---|---|---|
@@ -114,6 +125,7 @@ unzip -p /tmp/cover-script.zip 'Set and Send/set_and_send.py' > /tmp/cover-scrip
 cd docs/evidence/top-cover-20261212
 shasum -a 256 /tmp/purifier.py /tmp/cover-plugin.py /tmp/cover-script.py
 python3 firmware_replay.py /tmp/purifier.py
+python3 firmware_replay.py /tmp/purifier.py your-sliced-file.gcode  # exit 1 if the exhaust never stops
 python3 cover_replay.py /tmp/cover-plugin.py /tmp/cover-script.py
 ```
 
@@ -136,5 +148,5 @@ No printer connection, upload, physical print, sensor reading, airflow or emissi
 measurement was performed. No upstream change, release or physical-user success is
 claimed. This does **not** satisfy the rules' separate **Project Completeness**
 requirement for physical U1 validation. The next useful evidence is the owner's
-fan behavior with air filtration unticked, and whether `M106 P3 S178` sent from the
+fan behavior when he prints the re-sliced file, and whether `M106 P3 S178` sent from the
 console moves the exhaust on that firmware version.

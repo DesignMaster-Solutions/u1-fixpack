@@ -1,7 +1,7 @@
 # Replays the U1 top-cover purifier modes (klippy/extras/purifier.py from Snapmaker/u1-klipper)
 # with fake fans/reactor to check an end-G-code line that keeps the EXHAUST running 600 s after ASA prints.
-# usage: python3 u1-purifier-end-exhaust-harness.py purifier.py
-import sys, types, logging, importlib.util
+# usage: python3 firmware_replay.py purifier.py [sliced.gcode]   (with a file, its own purifier/P3 commands are replayed)
+import re, sys, types, logging, importlib.util
 logging.disable(logging.CRITICAL)
 P = types.ModuleType('purifier')  # the only relative import (pulse_counter) is tach code not exercised here
 exec(open(sys.argv[1]).read().replace('from . import pulse_counter', 'pulse_counter = None'), P.__dict__)
@@ -64,6 +64,32 @@ def run(end_line, start=('MODE', 3), p3=None, at_s=(1, 300, 599, 601)):
         tick(p, r, at - (out[-1][0] if out else 0))
         out.append((at, p._exhaust_fan.speed, p._inner_fan.speed))
     return out, p.critical_temp_reported, p.config_info
+
+def from_gcode(path):
+    # returns the start MODE=3 args, the end MODE=1 args and the last M106/M107 P3 written after PRINT_END
+    start = end = p3 = None; ended = False
+    for line in open(path, encoding='utf-8', errors='replace'):
+        cmd = line.split(';')[0].strip()
+        if cmd == 'PRINT_END': ended = True
+        elif cmd.startswith('SET_PURIFIER_MODE'):
+            kw = {k: float(v) for k, v in re.findall(r'(\w+)=([\d.]+)', cmd)}
+            if kw.get('MODE') == 3: start = kw
+            elif kw.get('MODE') == 1 and start: end = kw
+        elif ended and re.match(r'M10[67]\b.*\bP3\b', cmd):
+            s = re.search(r'\bS([\d.]+)', cmd)
+            p3 = 0.0 if cmd.startswith('M107') else float(s[1]) / 255 if s else 1.0
+    if not ended: sys.exit('no PRINT_END in ' + path)
+    if not start: sys.exit('no keep-warm start (SET_PURIFIER_MODE MODE=3) in ' + path)
+    return start, end, p3
+
+if len(sys.argv) > 2:
+    start, end, p3 = from_gcode(sys.argv[2])
+    print('start:', start, '\nend  :', end, '\nP3 after PRINT_END:', p3)
+    out, alarm, _ = run(end, p3=p3, at_s=(1, 300, 599, 601, 3600))
+    print('(t s, exhaust, inner):', [(t, round(e, 2), i) for t, e, i in out], 'alarm', alarm)
+    off = out[-1][1] == 0 and out[-1][2] == 0
+    print('exhaust runs 10 min, then everything is off' if off and out[2][1] > 0 else 'everything off at the end' if off else 'EXHAUST NEVER STOPS')
+    sys.exit(0 if off else 1)
 
 ok = True
 base, _, _ = run(None)

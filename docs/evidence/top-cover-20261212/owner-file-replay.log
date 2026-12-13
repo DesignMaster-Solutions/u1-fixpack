@@ -1,0 +1,5 @@
+start: {'MODE': 3.0, 'DESIRE_TEMP': 45.0, 'FAN_SPEED': 0.6, 'DELAY_OFF': 600.0} 
+end  : {'MODE': 1.0, 'DESIRE_TEMP': 0.0, 'FAN_SPEED': 1.0, 'DELAY_OFF': 600.0} 
+P3 after PRINT_END: None
+(t s, exhaust, inner): [(1, 1.0, 0), (300, 1.0, 0), (599, 1.0, 0), (601, 0, 0), (3600, 0, 0)] alarm False
+exhaust runs 10 min, then everything is off
