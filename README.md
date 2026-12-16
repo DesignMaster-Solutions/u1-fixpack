@@ -20,6 +20,11 @@ After reading the before/after runs they had requested, [gushanji](https://githu
 On all three they added that the team "will judge internally and, if it fits, schedule the merge".
 They are still open, not merged. Three other pull requests are already [merged](#where-the-fixes-stand-upstream-16-dec-2026).
 
+**16 Dec: the follow-up he said "would be welcome" is up as [#1299](https://github.com/Snapmaker/OrcaSlicer/pull/1299).**
+Anyone who runs the slicer from scripts on a Linux server without a desktop got 3MF files with no preview picture.
+The same export test fails under `xvfb-run` with #1226 alone and passes with #1299: four preview images in each of two exports.
+It is open, not merged or reviewed yet. The Flatpak build was not tried, and the crash under WSLg's own compositor remains.
+
 **12 Dec: a U1 owner's top-cover question, now reproducible here.** rcthomps wanted
 ten minutes of exhaust after an ASA/PA print and asked whether the workaround also
 works in regular OrcaSlicer with a send plugin. The [case report and replay](docs/evidence/top-cover-20261212/README.md)
