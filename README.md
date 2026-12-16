@@ -8,8 +8,8 @@ Entered in the Snapmaker Innovation Fund, Phase 2:
 [U1 Fix Pack on the Snapmaker forum](https://forum.snapmaker.com/t/44036). If you
 try a patch on a physical U1, please report it there or in an issue here, either way.
 
-**14 Dec: Snapmaker's maintainer checked three of these fixes and has what he asked for.**
-After reading the before/after runs he had requested, [gushanji](https://github.com/gushanji) wrote on each pull request:
+**14 Dec: Snapmaker's maintainer checked three of these fixes and has the proof they asked for.**
+After reading the before/after runs they had requested, [gushanji](https://github.com/gushanji) wrote on each pull request:
 
 | Fix | What the U1 owner gets | Maintainer's words, 14 Dec 2026 |
 |---|---|---|
@@ -17,7 +17,7 @@ After reading the before/after runs he had requested, [gushanji](https://github.
 | [#1230](https://github.com/Snapmaker/OrcaSlicer/pull/1230) | A preference that stops the jump to the Device tab after sending a print | ["both paths check out on the same build"](https://github.com/Snapmaker/OrcaSlicer/pull/1230#issuecomment-7695188854) |
 | [#1233](https://github.com/Snapmaker/OrcaSlicer/pull/1233) | A too-long Windows path is named, with how much to shorten it, before slicing | ["all three match what the fix intends"](https://github.com/Snapmaker/OrcaSlicer/pull/1233#issuecomment-7695307531) |
 
-On all three he added that the team "will judge internally and, if it fits, schedule the merge".
+On all three they added that the team "will judge internally and, if it fits, schedule the merge".
 They are still open, not merged. Three other pull requests are already [merged](#where-the-fixes-stand-upstream-16-dec-2026).
 
 **12 Dec: a U1 owner's top-cover question, now reproducible here.** rcthomps wanted
