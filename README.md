@@ -8,6 +8,18 @@ Entered in the Snapmaker Innovation Fund, Phase 2:
 [U1 Fix Pack on the Snapmaker forum](https://forum.snapmaker.com/t/44036). If you
 try a patch on a physical U1, please report it there or in an issue here, either way.
 
+**14 Dec: Snapmaker's maintainer checked three of these fixes and has what he asked for.**
+After reading the before/after runs he had requested, [gushanji](https://github.com/gushanji) wrote on each pull request:
+
+| Fix | What the U1 owner gets | Maintainer's words, 14 Dec 2026 |
+|---|---|---|
+| [#1226](https://github.com/Snapmaker/OrcaSlicer/pull/1226) | Command-line 3MF export on Windows stops crashing (0xC0000005) and carries its thumbnails | ["The Windows A/B you ran reaches the render path and is the verification that counts"](https://github.com/Snapmaker/OrcaSlicer/pull/1226#issuecomment-7695348467) |
+| [#1230](https://github.com/Snapmaker/OrcaSlicer/pull/1230) | A preference that stops the jump to the Device tab after sending a print | ["both paths check out on the same build"](https://github.com/Snapmaker/OrcaSlicer/pull/1230#issuecomment-7695188854) |
+| [#1233](https://github.com/Snapmaker/OrcaSlicer/pull/1233) | A too-long Windows path is named, with how much to shorten it, before slicing | ["all three match what the fix intends"](https://github.com/Snapmaker/OrcaSlicer/pull/1233#issuecomment-7695307531) |
+
+On all three he added that the team "will judge internally and, if it fits, schedule the merge".
+They are still open, not merged. Three other pull requests are already [merged](#where-the-fixes-stand-upstream-16-dec-2026).
+
 **12 Dec: a U1 owner's top-cover question, now reproducible here.** rcthomps wanted
 ten minutes of exhaust after an ASA/PA print and asked whether the workaround also
 works in regular OrcaSlicer with a send plugin. The [case report and replay](docs/evidence/top-cover-20261212/README.md)
@@ -40,13 +52,13 @@ Each bug in this pack gets three things:
 The patches are offered upstream as pull requests, and are small enough to apply
 on top of custom firmware builds.
 
-## Where the fixes stand upstream (11 Dec 2026)
+## Where the fixes stand upstream (16 Dec 2026)
 
 Pull requests opened from this work in Snapmaker's repos, counted with `gh pr list --author`:
 
 | Repo | Opened | Merged | Open | Closed |
 |---|---|---|---|---|
-| [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer/pulls?q=author%3Aalandebortolo) | 56 | 3 | 51 | 2 |
+| [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer/pulls?q=author%3Aalandebortolo) | 56 | 3 | 49 | 4 |
 | [Snapmaker/u1-klipper](https://github.com/Snapmaker/u1-klipper/pulls?q=author%3Aalandebortolo) | 9 | 0 | 9 | 0 |
 | [Snapmaker/u1-moonraker](https://github.com/Snapmaker/u1-moonraker/pulls?q=author%3Aalandebortolo) | 4 | 0 | 4 | 0 |
 | [Snapmaker/snapmaker-profiles](https://github.com/Snapmaker/snapmaker-profiles/pulls?q=author%3Aalandebortolo) | 2 | 0 | 2 | 0 |
@@ -76,6 +88,11 @@ Accepted so far:
 - [OrcaSlicer#1237](https://github.com/Snapmaker/OrcaSlicer/pull/1237), macOS CI: the deps build
   unlinks Homebrew's zstd instead of uninstalling it, which had broken every macOS run without a
   deps cache. Merged into `main` on 30 Nov 2026.
+
+Closed without a merge: [#1223](https://github.com/Snapmaker/OrcaSlicer/pull/1223) and
+[#1295](https://github.com/Snapmaker/OrcaSlicer/pull/1295) duplicated earlier pull requests (#1142, #1280);
+[#1228](https://github.com/Snapmaker/OrcaSlicer/pull/1228) lost to a better approach (#1146);
+[#1150](https://github.com/Snapmaker/OrcaSlicer/pull/1150) was overtaken by 2.4.2, which fixes the same bug another way.
 
 Open is not accepted: each open PR states in its own Limits what was compiled, tested and not tried
 on a printer.
