@@ -8,6 +8,12 @@ Entered in the Snapmaker Innovation Fund, Phase 2:
 [U1 Fix Pack on the Snapmaker forum](https://forum.snapmaker.com/t/44036). If you
 try a patch on a physical U1, please report it there or in an issue here, either way.
 
+**17 Dec: Snapmaker Orca 2.5.0-alpha is out, and its release notes credit this work.**
+Bug fix 36 thanks @alandebortolo for [#1237](https://github.com/Snapmaker/OrcaSlicer/pull/1237), which repaired Snapmaker's macOS builds.
+I ran the same files on the official 2.4.2 and 2.5.0-alpha: the Windows 3MF export crash is gone, while OpenSCAD colors,
+the missing first prime tower layer and the unnamed too-long path are still there.
+[Results, and a script that checks your own install](docs/orca-2.5.0-alpha-status.md).
+
 **14 Dec: Snapmaker's maintainer checked three of these fixes and has the proof they asked for.**
 After reading the before/after runs they had requested, [gushanji](https://github.com/gushanji) wrote on each pull request:
 
@@ -18,7 +24,7 @@ After reading the before/after runs they had requested, [gushanji](https://githu
 | [#1233](https://github.com/Snapmaker/OrcaSlicer/pull/1233) | A too-long Windows path is named, with how much to shorten it, before slicing | ["all three match what the fix intends"](https://github.com/Snapmaker/OrcaSlicer/pull/1233#issuecomment-7695307531) |
 
 On all three they added that the team "will judge internally and, if it fits, schedule the merge".
-They are still open, not merged. Three other pull requests are already [merged](#where-the-fixes-stand-upstream-16-dec-2026).
+They are still open, not merged. Three other pull requests are already [merged](#where-the-fixes-stand-upstream-17-dec-2026).
 
 **16 Dec: the follow-up the maintainer said "would be welcome" is up as [#1299](https://github.com/Snapmaker/OrcaSlicer/pull/1299).**
 Anyone who runs the slicer from scripts on a Linux server without a desktop got 3MF files with no preview picture.
@@ -57,13 +63,13 @@ Each bug in this pack gets three things:
 The patches are offered upstream as pull requests, and are small enough to apply
 on top of custom firmware builds.
 
-## Where the fixes stand upstream (16 Dec 2026)
+## Where the fixes stand upstream (17 Dec 2026)
 
 Pull requests opened from this work in Snapmaker's repos, counted with `gh pr list --author`:
 
 | Repo | Opened | Merged | Open | Closed |
 |---|---|---|---|---|
-| [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer/pulls?q=author%3Aalandebortolo) | 56 | 3 | 49 | 4 |
+| [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer/pulls?q=author%3Aalandebortolo) | 56 | 3 | 46 | 7 |
 | [Snapmaker/u1-klipper](https://github.com/Snapmaker/u1-klipper/pulls?q=author%3Aalandebortolo) | 9 | 0 | 9 | 0 |
 | [Snapmaker/u1-moonraker](https://github.com/Snapmaker/u1-moonraker/pulls?q=author%3Aalandebortolo) | 4 | 0 | 4 | 0 |
 | [Snapmaker/snapmaker-profiles](https://github.com/Snapmaker/snapmaker-profiles/pulls?q=author%3Aalandebortolo) | 2 | 0 | 2 | 0 |
@@ -75,7 +81,7 @@ Accepted so far:
   the cause was read in `bbs_3mf.cpp` with a real OpenSCAD export, which ships in the PR as a test file.
   A Snapmaker maintainer asked for it against a branch they made for internal testing
   (`fix-3mf-colorgroup-pindex`) and merged it there on 3 Dec 2026. It is not in Snapmaker Orca
-  `main` or a release yet. On 4 Dec the reporter sent two exports of his own model
+  `main` or a release yet ([still missing in 2.5.0-alpha](docs/orca-2.5.0-alpha-status.md)). On 4 Dec the reporter sent two exports of his own model
   ([comment](https://github.com/Snapmaker/OrcaSlicer/pull/1322#issuecomment-7401349855)), loaded on the
   merged head 52a07a1 and on the official 2.4.2: with one part per color, 2.4.2 puts all 4 parts on
   filament 1 and the fix puts them on filaments 1, 2, 3, 4. With every color in one part (color per
@@ -92,12 +98,14 @@ Accepted so far:
   moved the remaining support work to their internal team and wrote: "This is a real improvement for OpenSCAD users."
 - [OrcaSlicer#1237](https://github.com/Snapmaker/OrcaSlicer/pull/1237), macOS CI: the deps build
   unlinks Homebrew's zstd instead of uninstalling it, which had broken every macOS run without a
-  deps cache. Merged into `main` on 30 Nov 2026.
+  deps cache. Merged into `main` on 30 Nov 2026 and credited in the 2.5.0-alpha release notes.
 
 Closed without a merge: [#1223](https://github.com/Snapmaker/OrcaSlicer/pull/1223) and
 [#1295](https://github.com/Snapmaker/OrcaSlicer/pull/1295) duplicated earlier pull requests (#1142, #1280);
 [#1228](https://github.com/Snapmaker/OrcaSlicer/pull/1228) lost to a better approach (#1146);
-[#1150](https://github.com/Snapmaker/OrcaSlicer/pull/1150) was overtaken by 2.4.2, which fixes the same bug another way.
+[#1150](https://github.com/Snapmaker/OrcaSlicer/pull/1150) was overtaken by 2.4.2, which fixes the same bug another way;
+[#1235](https://github.com/Snapmaker/OrcaSlicer/pull/1235), [#1286](https://github.com/Snapmaker/OrcaSlicer/pull/1286) and
+[#1308](https://github.com/Snapmaker/OrcaSlicer/pull/1308) were overtaken by 2.5.0-alpha in the same way.
 
 Open is not accepted: each open PR states in its own Limits what was compiled, tested and not tried
 on a printer.
@@ -239,6 +247,9 @@ below -1.0 are the ones that failed, and head 2 never did. The profile change is
 the four U1 nozzle profiles, for [Snapmaker/OrcaSlicer#1143](https://github.com/Snapmaker/OrcaSlicer/issues/1143)).
 
 ## A saved preset that only works in one project (OrcaSlicer#1207)
+
+From 2.5.0-alpha on, the slicer saves such a preset as self-contained (read in the code, not tried in the window).
+The tool below is for presets already saved by older versions.
 
 Snapmaker Orca 2.4.1 saves a user preset as the keys that differ from its parent plus
 `"inherits": "<parent>"`. When the parent is a "Project-inside preset", it only exists inside that

@@ -1,0 +1,12 @@
+## official 2.4.2, macOS
+OpenSCAD colors, one color per part: exit 0, filaments ['1', '1', '1'], painted triangles 0: STILL THERE
+OpenSCAD colors, colors inside one part: exit 0, filaments ['1'], painted triangles 0: STILL THERE
+No sparse layers, first prime tower layer: exit 0, starts at layer, Z = (190, 0.2): STILL THERE
+3MF without project settings: exit -11: STILL THERE (crash)
+exit 1
+## official 2.5.0-alpha, macOS
+OpenSCAD colors, one color per part: exit 0, filaments ['1', '1', '1'], painted triangles 0: STILL THERE
+OpenSCAD colors, colors inside one part: exit 0, filaments ['1'], painted triangles 0: STILL THERE
+No sparse layers, first prime tower layer: exit 0, starts at layer, Z = (190, 0.2): STILL THERE
+3MF without project settings: exit -11: STILL THERE (crash)
+exit 1
