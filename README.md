@@ -63,6 +63,9 @@ Each bug in this pack gets three things:
 The patches are offered upstream as pull requests, and are small enough to apply
 on top of custom firmware builds.
 
+<!-- forum posts link to this older anchor; keep it when the date below changes -->
+<a id="where-the-fixes-stand-upstream-3-dec-2026"></a>
+
 ## Where the fixes stand upstream (17 Dec 2026)
 
 Pull requests opened from this work in Snapmaker's repos, counted with `gh pr list --author`:
