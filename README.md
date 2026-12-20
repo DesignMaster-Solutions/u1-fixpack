@@ -8,6 +8,14 @@ Entered in the Snapmaker Innovation Fund, Phase 2:
 [U1 Fix Pack on the Snapmaker forum](https://forum.snapmaker.com/t/44036). If you
 try a patch on a physical U1, please report it there or in an issue here, either way.
 
+**20 Dec: the six firmware patches, retested on firmware 2.2.0.**
+Snapmaker released 2.2.0 on 16 December. The bugs these patches address are still in it: every stock run still fails
+and every patched run passes, with no change to the patches. "Move out of range" after a skipped object stops at the same
+`53.641 445.274 7.000`, and the part fan still switches 4366 ms early going on and 4266 ms early going off; with the
+patch the fan is 10 ms from the move. Run in the simulator, not on a printer.
+[CI run](https://github.com/DesignMaster-Solutions/u1-fixpack/actions/runs/50585020158),
+[evidence](docs/evidence/2.2.0/), [download v1.2.0](https://github.com/DesignMaster-Solutions/u1-fixpack/releases/tag/v1.2.0).
+
 **17 Dec: Snapmaker Orca 2.5.0-alpha is out, and its release notes credit this work.**
 Bug fix 36 thanks @alandebortolo for [#1237](https://github.com/Snapmaker/OrcaSlicer/pull/1237), which repaired Snapmaker's macOS builds.
 I ran the same files on the official 2.4.2 and 2.5.0-alpha: the Windows 3MF export crash is gone, while OpenSCAD colors,
@@ -165,15 +173,18 @@ abehrman (#22, two prints lost on a stock U1 through the tool-change path, repla
 offline to the exact bad targets) and
 mmunchinski (#8, whose 5-second poll of the live and stored factor located the wipe and
 whose minimum policy the patch implements).
-Both patches are proven on 93cb12f (2.0.0) and on 7ac453b (2.1.0, released 4 November
-2026, now upstream main), which does not touch these files: on stock 2.1.0 #22 still
+The six patches are proven on 93cb12f (2.0.0), 7ac453b (2.1.0, 4 November 2026) and ec74215
+(2.2.0, 16 December 2026, upstream main on 20 December). On stock 2.1.0 and 2.2.0, #22 still
 stops with the same `Move out of range on Y axis: 53.641 445.274 7.000` and #18 still
 switches the fan 4366 ms (on) and 4266 ms (off) early; with the patches both pass, and
-every mutant fails ([evidence](docs/evidence/2.1.0/)). CI runs every check on both
-releases. This project adds the printer-free reproduction, the
+every mutant fails ([2.1.0](docs/evidence/2.1.0/), [2.2.0](docs/evidence/2.2.0/)). 2.2.0 does
+change two of the patched files (`extruder.py`, `filament_parameters.py`), in other places, and
+the patches apply unmodified. The test config leaves out the new `[phase_stepping]` sections:
+with them the batch-mode process printed the right result and then did not exit. CI runs every
+check on the three releases. This project adds the printer-free reproduction, the
 patch and the regression test.
 
-Releases: https://github.com/DesignMaster-Solutions/u1-fixpack/releases (zip with the four `.patch` files, `tools/fan_m400.py`, the tests and this documentation; on a `u1-klipper` checkout, `git apply patches/<file>.patch`). Project site: https://designmaster-solutions.github.io/u1-fixpack/.
+Releases: https://github.com/DesignMaster-Solutions/u1-fixpack/releases (zip with the six `.patch` files, `tools/fan_m400.py`, the tests and this documentation; on a `u1-klipper` checkout, `git apply patches/<file>.patch`). Project site: https://designmaster-solutions.github.io/u1-fixpack/.
 
 ## #18 on stock firmware, until the patch ships
 
@@ -187,7 +198,7 @@ current time (`klippy/extras/fan.py`, `set_speed_from_command`, line 85), not at
 slicer put them in front of, which is the bug. `M400` (`toolhead.wait_moves`) holds the next
 command until the queued moves are done, so "now" is then the end of that move.
 
-Measured on the stock firmware, 2.0.0 and 2.1.0, no patch (`tests/run_fan_m400.py`, in CI):
+Measured on the stock firmware, 2.0.0, 2.1.0 and 2.2.0, no patch (`tests/run_fan_m400.py`, in CI):
 
 | #18 fixture | fan on | fan off |
 |---|---|---|

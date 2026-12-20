@@ -1,0 +1,22 @@
+mode=baseline
+firmware_commit=ec74215dee209a47fcde0f5db42894fd1d4f2532
+firmware_return_code=0
+fixture_sha256=963ff2a098e60a602ba1b8e5d2767e80014248e75259ed42864ac1175712d174
+firmware_error_count=0
+MCU 'e0' config: ADC_MAX=4095 BUS_PINS_i2c1=PB6,PB7 BUS_PINS_i2c1a=PB8,PB9 BUS_PINS_i2c2=PB10,PB11 BUS_PINS_spi1=PA6,PA7,PA5 BUS_PINS_spi1a=PB4,PB5,PB3 BUS_PINS_spi2=PB14,PB15,PB13 BUS_PINS_spi3=PB4,PB5,PB3 CLOCK_FREQ=144000000 INITIAL_PINS=PB2,!PB5,PB0,!PB3 MCU=stm32f105xc PWM_MAX=255 RESERVE_PINS_USB=PA11,PA12 STATS_SUMSQ_BASE=256 STEPPER_BOTH_EDGE=1
+12-20 05:42:48.090:DRYRUN wait model on
+12-20 05:42:48.093:DRYRUN fan requested=0.0 status=0.0 saved=None scheduled_time=0.0 mcu_time=0.33000000000000007
+12-20 05:42:48.097:DRYRUN fan requested=1.0 status=1.0 saved=1.0 scheduled_time=4.9062862882846385 mcu_time=4.9062862882846385
+12-20 05:42:48.097:DRYRUN fan requested=1.0 status=1.0 saved=1.0 scheduled_time=4.9062862882846385 mcu_time=4.9062862882846385
+12-20 05:42:48.098:DRYRUN wait model on
+12-20 05:42:48.098:DRYRUN fan requested=1.0 status=1.0 saved=1.0 scheduled_time=4.9062862882846385 mcu_time=10.156686288284638
+M 0.000 0.000 275.000 0.00000 33.3 0 extruder 0.330 G
+M 10.000 10.000 275.000 0.00000 33.3 0 extruder 0.330 G
+M 140.000 10.000 275.000 0.00000 33.3 0 extruder 0.330 G
+M 140.000 10.000 275.000 10.00000 2.0 0 extruder 4.906 G
+END 11.397
+fan_pin=PB3 fan_oid=8
+e_step_pin=PA8 e_step_oid=5
+mcu_clock_hz=144000000 pwm_cycle_ticks=720000
+fan_edge=on fan_pwm_clock=706505225 first_following_e_step_clock=741058467
+fan_minus_step_ms=-239.953069 tolerance_ms=12.0
