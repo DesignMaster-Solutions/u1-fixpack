@@ -13,8 +13,9 @@ import re
 import sys
 
 # shortcut: list found by running klippy until it loaded; re-check on each firmware bump.
+# phase_stepping* (new in 2.2.0) keeps klippy from exiting in batch mode; it only corrects motor phase.
 REMOVE = re.compile(
-    r"^(mqtt|timelapse|fm175xx_reader|filament_detect|resonance_tester"
+    r"^(phase_stepping .*|phase_stepping_calibrate|mqtt|timelapse|fm175xx_reader|filament_detect|resonance_tester"
     r"|sc7a20 .*|lis2dw .*|sensor_accelerometer_identify .*|gcode_macro SHAPER_CALIBRATE"
     r"|homing_precise_corexy|homing_xyz_override|power_loss_check( .*)?)$"
 )
