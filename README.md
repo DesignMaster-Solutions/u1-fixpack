@@ -57,7 +57,7 @@ report is one physical-U1 result for a slicer-setting workaround; it is not a
 validation of the firmware patches below, which still lack a physical run.
 
 Demo video, 2.5 minutes (real firmware output from `docs/evidence/`, synthetic voice; script in
-`video/demo.json`): https://designmaster-solutions.github.io/u1-fixpack/demo.mp4
+`video/demo.json`): https://youtu.be/l4DPZVQN-wA ([mp4](https://designmaster-solutions.github.io/u1-fixpack/demo.mp4))
 
 Each bug in this pack gets three things:
 
