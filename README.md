@@ -134,6 +134,10 @@ WSL Release against upstream/main 5e55489d, build rc=0 and `ctest` `RFID|Generic
 is 4/4, including `Synced RFID filament picks the user's preset before Generic`. Not run on a U1
 with a third-party RFID tag. Recorded on the PR on 3 Dec 2026.
 
+Added 24 Dec 2026: a [Windows build of v2.4.3 plus only #1323](https://github.com/DesignMaster-Solutions/OrcaSlicer/actions/runs/51486243693)
+is available (Artifacts at the bottom of the page, GitHub sign-in needed). The portable was opened on Windows 11 up to the
+first-run setup wizard. The fix was not exercised inside that build, and it was not run against a U1. The PR is still waiting for review.
+
 Added 6 Dec 2026: a second U1 owner on #1317 (sym0nd0, Snapmaker Orca 2.4.2, firmware
 v2.0.0-paxx12-24, Spoolman v0.27.1) sees the Device tab and Spoolman name the spool correctly,
 and Sync Filament Information leaves the slot on another of their own presets (`123-3D ASA`).
