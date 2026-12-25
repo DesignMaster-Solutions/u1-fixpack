@@ -1,5 +1,7 @@
 # U1 Fix Pack
 
+**Community voting is open until 3 January 2027, 23:59 UTC.** If this tool is useful to you, you can vote for it (card #44036) in the [Cash Fund gallery](https://app.easypromosapp.com/gallery/3055899/426629). One ballot per person, 10 different projects, email confirmation required.
+
 U1 owners lose prints or cannot tell which fan or filament setting the firmware will use.
 I reproduce those reports, test fixes and document workarounds on Snapmaker's own
 firmware code (`Snapmaker/u1-klipper`), with no printer on the desk.
