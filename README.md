@@ -140,6 +140,13 @@ Added 24 Dec 2026: a [Windows build of v2.4.3 plus only #1323](https://github.co
 is available (Artifacts at the bottom of the page, GitHub sign-in needed). The portable was opened on Windows 11 up to the
 first-run setup wizard. The fix was not exercised inside that build, and it was not run against a U1. The PR is still waiting for review.
 
+Added 26 Dec 2026: a third U1 owner (svenwingartz-delphi1507, Windows, paxx12 firmware with Spoolman and SpoolLink) read
+`resolve_filament_preset()` in v2.4.1 and v2.4.3, found the system-only filter and asked for this build to test on his U1
+([comment](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8100798329)). His spools report `Sunlu PLA+` and
+`Sunlu PETG`, and that shows a limit of #1323 as it stands: the filament library ships `SUNLU PLA+ @System` and
+`SUNLU PETG @System`, and a system preset with the same base name is still tried before the user's own. Said on the PR
+([reply](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8101908481)); which order to merge is Snapmaker's call. No result from his U1 yet.
+
 Added 6 Dec 2026: a second U1 owner on #1317 (sym0nd0, Snapmaker Orca 2.4.2, firmware
 v2.0.0-paxx12-24, Spoolman v0.27.1) sees the Device tab and Spoolman name the spool correctly,
 and Sync Filament Information leaves the slot on another of their own presets (`123-3D ASA`).
