@@ -145,7 +145,18 @@ Added 26 Dec 2026: a third U1 owner (svenwingartz-delphi1507, Windows, paxx12 fi
 ([comment](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8100798329)). His spools report `Sunlu PLA+` and
 `Sunlu PETG`, and that shows a limit of #1323 as it stands: the filament library ships `SUNLU PLA+ @System` and
 `SUNLU PETG @System`, and a system preset with the same base name is still tried before the user's own. Said on the PR
-([reply](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8101908481)); which order to merge is Snapmaker's call. No result from his U1 yet.
+([reply](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8101908481)).
+
+Updated 26 Dec 2026, later the same day: he ran stock Snapmaker Orca 2.4.3 on his U1 and posted the table and four screenshots
+([comment](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8103461992)). With the printer reporting Sunlu PLA+,
+PETG, PETG, PETG, Direct Override left slot 1 on the preset it already had (`Generic PLA` in one test, `Generic PETG` in the other), and "neither of my custom SUNLU presets
+was selected". He asked for "compatible exact-name user presets to take precedence". #1323 now does that in the narrow form:
+the user's preset wins over a filament library preset of the same name and still loses to a printer vendor's own
+(commits e386175 and 1f20121, [reply](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8104601881)). His table also
+contradicts what I had read in the source: the library preset did not take his PETG slots on stock, and I do not know why.
+A [Windows build with the new order](https://github.com/DesignMaster-Solutions/OrcaSlicer/actions/runs/52014154566) was started for him.
+Run so far: the matching file and its tests compiled on macOS against stand-in headers (the new case fails before, 9 of 9 checks pass after).
+Not done: the full Linux build and ctest, and any run on a U1.
 
 Added 6 Dec 2026: a second U1 owner on #1317 (sym0nd0, Snapmaker Orca 2.4.2, firmware
 v2.0.0-paxx12-24, Spoolman v0.27.1) sees the Device tab and Spoolman name the spool correctly,
