@@ -374,13 +374,15 @@ on `Snapmaker/u1-moonraker`, each with the test in the PR. None was run on a pri
 
 ## Read from the source, no patch
 
-Two open firmware issues had no answer and can be settled by reading the code. No patch is offered for
-them; each note says what the firmware does, where, and what is still unknown.
+Two open firmware issues had no answer and can be settled by reading the code, and on 27 Dec 2026 a U1 owner
+reported a third case in the slicer's print dialog. No patch is offered for
+them; each note says what the code does, where, and what is still unknown.
 
 | Issue | What the source says |
 |---|---|
 | [u1-klipper#14](https://github.com/Snapmaker/u1-klipper/issues/14) | PCTG calibrates flow at 220 C because PCTG is in none of the filament tables and the print file's temperature is dropped when any other file parameter fails one combined check. [Note](docs/upstream/issue-14-pctg-flow-temp-20261112.md). Waiting for the reporter's klippy.log before writing a patch. |
 | [u1-klipper#15](https://github.com/Snapmaker/u1-klipper/issues/15) | The PSU fan table's columns 3 and 4 are numbers of heads, not speeds. Stock asks for 60 % while a head is set above 45 and 100 % only with three heads on and one above 260; both tables proposed in the issue never reach their second row. [Note](docs/upstream/issue-15-power-fan-table-20261112.md), pinned by `tests/test_power_fan_table.py` on the firmware's own `heater_fan.py` (1.6.0, 2.0.0, 2.1.0). |
+| [OrcaSlicer#1323, comment of 27 Dec](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8132298469) | A spool typed `PLA+` in Spoolman disables Start Print ("Detected filament type mismatches") whatever preset is selected. The dialog's type check lower-cases both names and drops `-`, `_` and spaces but keeps `+`, so `PLA+` on the machine never equals `PLA` in the file. Same function in 2.4.0 to 2.4.3, current main and the #1323 build; 2.3.6 has no such check. The dialog is a compiled bundle with no source in the repo, so this is for the Snapmaker team. [Note](docs/upstream/orca-pla-plus-print-dialog-20261227.md), with the reporter's workaround and what it costs. Not run on a printer by me. |
 
 ## On the Extended firmware
 
