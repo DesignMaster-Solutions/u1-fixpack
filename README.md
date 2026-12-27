@@ -10,6 +10,16 @@ Entered in the Snapmaker Innovation Fund, Phase 2:
 [U1 Fix Pack on the Snapmaker forum](https://forum.snapmaker.com/t/44036). If you
 try a patch on a physical U1, please report it there or in an issue here, either way.
 
+**27 Dec: a U1 owner ran one of these fixes on his printer, and it picked his own calibrated presets.**
+[OrcaSlicer#1323](https://github.com/Snapmaker/OrcaSlicer/pull/1323) makes Sync Filament Information use your own preset when it is
+named like the spool the printer reports. svenwingartz-delphi1507 put the
+[Windows build](https://github.com/DesignMaster-Solutions/OrcaSlicer/actions/runs/52014154566) on his U1 (paxx12 firmware, Spoolman,
+SpoolLink), set all four slots to Generic ABS and synced: slot 1 came back as his `SUNLU PLA+` and slots 2 to 4 as his
+`SUNLU PETG @U1 0.4 nozzle`, with his 240/235 °C nozzle temperatures kept. On stock 2.4.3 the same four spools had stayed on Generic
+presets. His words: ["works on my actual Snapmaker U1"](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8126194786) and
+"This is exactly what I needed to use my calibrated filament profiles automatically." The test is his, not mine: I have no U1.
+He sent no print and did not test a Snapmaker-branded spool or a spool with no matching preset. The pull request is open, not merged.
+
 **20 Dec: the six firmware patches, retested on firmware 2.2.0.**
 Snapmaker released 2.2.0 on 16 December. The bugs these patches address are still in it: every stock run still fails
 and every patched run passes, with no change to the patches. "Move out of range" after a skipped object stops at the same
@@ -157,6 +167,17 @@ contradicts what I had read in the source: the library preset did not take his P
 A [Windows build with the new order](https://github.com/DesignMaster-Solutions/OrcaSlicer/actions/runs/52014154566) was started for him.
 Run so far: the matching file and its tests compiled on macOS against stand-in headers (the new case fails before, 9 of 9 checks pass after).
 Not done: the full Linux build and ctest, and any run on a U1.
+
+Added 27 Dec 2026: both are done now. The full Linux build of 1f20121 passes the three filament sync tests in the real tree, and
+the test-only commit e386175 fails on the new case, as it should (both on 26 Dec, in the same reply). On 27 Dec he ran the Windows
+build on his U1 and posted two tables and eight photos
+([comment](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8126194786)). Direct Override, all four slots set to
+`Generic ABS` beforehand: `SUNLU PLA+` in slot 1 and `SUNLU PETG @U1 0.4 nozzle` in slots 2 to 4, "my own calibrated user preset,
+not Generic PETG or the shared library preset". Match Mapping selected the same presets once he paired the slots 1 to 1; the
+dialog's first pairing put a PETG spool on the PLA+ slot, and this PR does not touch that pairing. His own limits: "No test print
+was sent" and "I did not test the original printer-vendor preset priority or the no-match fallback". Those two and a third-party
+RFID tag (the #1317 report) are still covered by unit tests only
+([reply](https://github.com/Snapmaker/OrcaSlicer/pull/1323#issuecomment-8130171475)).
 
 Added 6 Dec 2026: a second U1 owner on #1317 (sym0nd0, Snapmaker Orca 2.4.2, firmware
 v2.0.0-paxx12-24, Spoolman v0.27.1) sees the Device tab and Spoolman name the spool correctly,
